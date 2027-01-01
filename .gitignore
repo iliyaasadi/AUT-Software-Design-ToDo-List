@@ -1,0 +1,15 @@
+# Build output
+out/
+build/
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Logs and temp
+*.log
+tmp/
