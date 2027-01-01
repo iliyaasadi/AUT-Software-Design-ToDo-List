@@ -14,6 +14,15 @@ STAGES=(feature/domain-design feature/initial-implementation feature/refactor-ar
 TITLES=("Stage 1: domain design" "Stage 2: initial implementation" "Stage 3: layered architecture and SOLID refactoring"
         "Stage 4: UML diagrams" "Stage 6: README and report")
 
+# GitHub may need a few seconds to compute whether a new pull request can be merged.
+merge_pr() {
+  for attempt in 1 2 3 4 5 6; do
+    if gh pr merge "$1" --merge --subject "$2"; then return 0; fi
+    echo "merge not possible yet, retrying in 5 s ($attempt/6)"; sleep 5
+  done
+  echo "Could not merge $1; please merge it on GitHub and run the script again."; exit 1
+}
+
 gh auth status >/dev/null || { echo "Please run: gh auth login"; exit 1; }
 OWNER=$(gh api user --jq .login)
 echo "GitHub account: $OWNER, repository: $REPO_NAME ($VISIBILITY)"
@@ -28,7 +37,7 @@ if [ -n "$NAME" ] && [ -n "$EMAIL" ]; then
   FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --tag-name-filter cat --env-filter "
     export GIT_AUTHOR_NAME=\"$NAME\" GIT_AUTHOR_EMAIL=\"$EMAIL\"
     export GIT_COMMITTER_NAME=\"$NAME\" GIT_COMMITTER_EMAIL=\"$EMAIL\"" -- --all >/dev/null
-  git for-each-ref --format='%(refname)' refs/original/ | xargs -r -n1 git update-ref -d
+  git for-each-ref --format='%(refname)' refs/original/ | while read -r ref; do git update-ref -d "$ref"; done
 fi
 
 # 2. Create the repository and push main and develop (both start at the init commit).
@@ -52,14 +61,14 @@ for i in "${!STAGES[@]}"; do
   git push -f -u origin "$branch"
   pr_url=$(gh pr create --base develop --head "$branch" --title "${TITLES[$i]}" \
            --body "Merges \`$branch\` into \`develop\`. See docs/report/report.pdf for details.")
-  gh pr merge "$pr_url" --merge --subject "Merge pull request from $branch"
+  merge_pr "$pr_url" "Merge pull request from $branch"
 done
 
 # 4. Move the final version to main with a pull request from develop.
 git fetch -q origin
 pr_url=$(gh pr create --base main --head develop --title "Release: final version" \
          --body "Moves the final version from develop to main.")
-gh pr merge "$pr_url" --merge --subject "Merge pull request from develop (final version)"
+merge_pr "$pr_url" "Merge pull request from develop (final version)"
 
 # 5. Tag of the initial implementation (used by scripts/compare-behavior.sh).
 init_sha=$(git log origin/develop --format='%H %s' | grep 'chore: add build and run scripts' | head -1 | cut -d' ' -f1)
