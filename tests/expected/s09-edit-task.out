@@ -1,0 +1,355 @@
+=== To Do List ===
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 1
+Username: ali
+Password: password123
+Account created successfully. You can now log in.
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 2
+Username: ali
+Password: password123
+Welcome, ali!
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 4
+List name: Work
+List created with ID 1.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title: Draft
+Priority (low/medium/high): low
+Deadline (yyyy-MM-dd, empty for none): 2027-01-10
+Task added with ID 1.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 9
+Task ID: 1
+Current: title='Draft', priority=Low, deadline=2027-01-10
+New title (empty = keep): Final draft
+New priority low/medium/high (empty = keep): high
+New deadline yyyy-MM-dd (empty = keep, '-' = remove): 2027-02-01
+Task updated.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 8
+List ID: 1
+ID    | Title                          | Priority | Deadline    | Status
+1     | Final draft                    | High     | 2027-02-01  | Not done
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 9
+Task ID: 1
+Current: title='Final draft', priority=High, deadline=2027-02-01
+New title (empty = keep): 
+New priority low/medium/high (empty = keep): 
+New deadline yyyy-MM-dd (empty = keep, '-' = remove): 
+Task updated.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 8
+List ID: 1
+ID    | Title                          | Priority | Deadline    | Status
+1     | Final draft                    | High     | 2027-02-01  | Not done
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 9
+Task ID: 1
+Current: title='Final draft', priority=High, deadline=2027-02-01
+New title (empty = keep): New title
+New priority low/medium/high (empty = keep): medium
+New deadline yyyy-MM-dd (empty = keep, '-' = remove): 2026-01-01
+Error: Deadline cannot be before today.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 8
+List ID: 1
+ID    | Title                          | Priority | Deadline    | Status
+1     | Final draft                    | High     | 2027-02-01  | Not done
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 9
+Task ID: 1
+Current: title='Final draft', priority=High, deadline=2027-02-01
+New title (empty = keep): Another title
+New priority low/medium/high (empty = keep): extreme
+New deadline yyyy-MM-dd (empty = keep, '-' = remove): -
+Error: Priority must be one of: low, medium, high.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 8
+List ID: 1
+ID    | Title                          | Priority | Deadline    | Status
+1     | Final draft                    | High     | 2027-02-01  | Not done
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 9
+Task ID: 1
+Current: title='Final draft', priority=High, deadline=2027-02-01
+New title (empty = keep): 
+New priority low/medium/high (empty = keep): low
+New deadline yyyy-MM-dd (empty = keep, '-' = remove): -
+Task updated.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 8
+List ID: 1
+ID    | Title                          | Priority | Deadline    | Status
+1     | Final draft                    | Low      | No deadline | Not done
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 10
+Task ID: 1
+New status (done/undone): done
+Task marked as done.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 9
+Task ID: 1
+Error: Only tasks that are not done can be edited.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 9
+Task ID: 7
+Error: Item not found.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 0
+Goodbye.

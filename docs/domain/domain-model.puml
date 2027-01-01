@@ -1,0 +1,121 @@
+@startuml domain-model
+title To Do List - Domain Model
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam classAttributeIconSize 0
+hide empty members
+skinparam class {
+  BackgroundColor<<Entity>> #E3F2FD
+  BorderColor<<Entity>> #1565C0
+  BackgroundColor<<Value Object>> #FFF8E1
+  BorderColor<<Value Object>> #EF6C00
+}
+
+class User <<Entity>> {
+  - id : UserId
+  - username : Username
+  - passwordHash : PasswordHash
+  + User(id : UserId, username : Username, passwordHash : PasswordHash)
+  + getId() : UserId
+  + getUsername() : Username
+  + getPasswordHash() : PasswordHash
+}
+
+class TodoList <<Entity>> {
+  - id : ListId
+  - ownerId : UserId
+  - name : ListName
+  + TodoList(id : ListId, ownerId : UserId, name : ListName)
+  + getId() : ListId
+  + getOwnerId() : UserId
+  + getName() : ListName
+  + isOwnedBy(userId : UserId) : boolean
+}
+
+class Task <<Entity>> {
+  - id : TaskId
+  - listId : ListId
+  - title : TaskTitle
+  - priority : Priority
+  - deadline : Deadline [0..1]
+  - status : TaskStatus
+  + Task(id : TaskId, listId : ListId, title : TaskTitle, priority : Priority, deadline : Deadline)
+  + getId() : TaskId
+  + getListId() : ListId
+  + getTitle() : TaskTitle
+  + getPriority() : Priority
+  + getDeadline() : Optional<Deadline>
+  + getStatus() : TaskStatus
+  + isDone() : boolean
+  + edit(title : TaskTitle, priority : Priority, deadline : Deadline) : void
+  + changeStatus(newStatus : TaskStatus) : void
+  + isOverdue(today : LocalDate) : boolean
+}
+
+class UserId <<Value Object>> {
+  + value : long
+}
+class ListId <<Value Object>> {
+  + value : long
+}
+class TaskId <<Value Object>> {
+  + value : long
+}
+class Username <<Value Object>> {
+  + value : String
+  + {static} of(raw : String) : Username
+}
+class PasswordHash <<Value Object>> {
+  + value : String
+}
+class ListName <<Value Object>> {
+  + value : String
+  + {static} MAX_LENGTH : int = 40
+  + {static} of(raw : String) : ListName
+}
+class TaskTitle <<Value Object>> {
+  + value : String
+  + {static} MAX_LENGTH : int = 80
+  + {static} of(raw : String) : TaskTitle
+}
+class Deadline <<Value Object>> {
+  + date : LocalDate
+  + {static} parse(raw : String, today : LocalDate) : Deadline
+  + isBefore(day : LocalDate) : boolean
+}
+enum Priority <<Value Object>> {
+  LOW
+  MEDIUM
+  HIGH
+  + {static} parse(raw : String) : Priority
+}
+enum TaskStatus <<Value Object>> {
+  UNDONE
+  DONE
+  + {static} parse(raw : String) : TaskStatus
+}
+
+User "1" -- "0..*" TodoList : owns >
+TodoList "1" *-- "0..*" Task : contains >
+
+User *-- "1" UserId
+User *-- "1" Username
+User *-- "1" PasswordHash
+TodoList *-- "1" ListId
+TodoList *-- "1" ListName
+Task *-- "1" TaskId
+Task *-- "1" TaskTitle
+Task *-- "1" Priority
+Task *-- "0..1" Deadline
+Task *-- "1" TaskStatus
+
+note bottom of TodoList
+  name is unique among the lists
+  of the same owner
+end note
+note right of Task
+  initial status = UNDONE
+  only UNDONE tasks can be edited
+  changeStatus rejects the current status
+end note
+@enduml

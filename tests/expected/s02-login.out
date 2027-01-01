@@ -1,0 +1,145 @@
+=== To Do List ===
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 1
+Username: ali
+Password: password123
+Account created successfully. You can now log in.
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 2
+Username: ali
+Password: wrongpass1
+Error: Invalid username or password.
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 4
+Error: You must log in first.
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 2
+Username: nobody
+Password: password123
+Error: Invalid username or password.
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 2
+Username: ali
+Password: password123
+Welcome, ali!
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 2
+Error: You are already logged in. Log out first.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 3
+You have been logged out.
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 0
+Goodbye.

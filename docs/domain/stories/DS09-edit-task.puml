@@ -1,0 +1,31 @@
+@startuml DS09-edit-task
+title DS09 Edit task (happy path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "User" as User
+rectangle "task" as task <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "task" as task_2 <<work object>>
+rectangle "task" as task_3 <<work object>>
+rectangle "task" as task_4 <<work object>>
+rectangle "task" as task_5 <<work object>>
+User --> task : (1) selects
+task --> To_Do_App : (1) in
+To_Do_App --> task_2 : (2) checks that status is 'not done' of
+User --> task_3 : (3) enters new title / priority / deadline (or removes deadline) of
+task_3 --> To_Do_App : (3) into
+To_Do_App --> task_4 : (4) validates all new values with story 7 rules for
+To_Do_App --> task_5 : (5) applies all changes to
+@enduml

@@ -1,0 +1,32 @@
+@startuml DS03-logout
+title DS03 Logout (happy path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "User" as User
+rectangle "session" as session <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "session" as session_2 <<work object>>
+actor "Guest" as Guest
+rectangle "operation request" as operation_request <<work object>>
+rectangle "'login required' message" as _login_required__message <<work object>>
+User --> session : (1) asks to close
+session --> To_Do_App : (1) in
+To_Do_App --> session_2 : (2) closes
+To_Do_App --> Guest : (3) treats the person as
+Guest --> operation_request : (4) asks for a list or task operation (4-12)
+operation_request --> To_Do_App : (4) to
+To_Do_App --> _login_required__message : (5) asks to log in via
+_login_required__message --> Guest : (5) to
+@enduml

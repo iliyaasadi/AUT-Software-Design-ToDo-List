@@ -1,0 +1,33 @@
+@startuml DS06-delete-list
+title DS06 Delete list (happy path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "User" as User
+rectangle "to-do list" as to_do_list <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "to-do list" as to_do_list_2 <<work object>>
+rectangle "task" as task <<work object>>
+rectangle "to-do list" as to_do_list_3 <<work object>>
+rectangle "to-do list" as to_do_list_4 <<work object>>
+rectangle "success message" as success_message <<work object>>
+User --> to_do_list : (1) selects
+to_do_list --> To_Do_App : (1) by id in
+To_Do_App --> to_do_list_2 : (2) checks ownership of
+To_Do_App --> task : (3) checks that there is no
+task --> to_do_list_3 : (3) in
+To_Do_App --> to_do_list_4 : (4) deletes
+To_Do_App --> success_message : (5) shows
+success_message --> User : (5) to
+@enduml

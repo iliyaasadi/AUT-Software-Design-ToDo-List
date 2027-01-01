@@ -1,0 +1,64 @@
+# Story 9: edit task
+1
+ali
+password123
+2
+ali
+password123
+4
+Work
+7
+1
+Draft
+low
+2027-01-10
+# change every field
+9
+1
+Final draft
+high
+2027-02-01
+8
+1
+# keep everything
+9
+1
+
+
+
+8
+1
+# one invalid value: nothing is saved
+9
+1
+New title
+medium
+2026-01-01
+8
+1
+# invalid priority: nothing is saved
+9
+1
+Another title
+extreme
+-
+8
+1
+# remove deadline
+9
+1
+
+low
+-
+8
+1
+# done tasks cannot be edited
+10
+1
+done
+9
+1
+# missing task
+9
+7
+0

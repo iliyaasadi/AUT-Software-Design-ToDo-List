@@ -1,0 +1,92 @@
+@startuml class-diagram-domain
+title Class Diagram view 1: domain layer
+' Shared content of the class diagram and its per-layer views
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+left to right direction
+
+package "ir.aut.todo.domain" {
+  package "model" {
+    class User {
+      - id : UserId
+      - username : Username
+      - passwordHash : PasswordHash
+    }
+    class TodoList {
+      - id : ListId
+      - ownerId : UserId
+      - name : ListName
+      + isOwnedBy(userId : UserId) : boolean
+    }
+    class Task {
+      - id : TaskId
+      - listId : ListId
+      - title : TaskTitle
+      - priority : Priority
+      - deadline : Deadline
+      - status : TaskStatus
+      + {static} create(id, listId, title, priority, deadline) : Task
+      + getDeadline() : Optional<Deadline>
+      + isDone() : boolean
+      + ensureEditable() : void
+      + edit(title : TaskTitle, priority : Priority, deadline : Deadline) : void
+      + changeStatus(newStatus : TaskStatus) : void
+      + isOverdue(today : LocalDate) : boolean
+      + copy() : Task
+    }
+    class UserId <<record>>
+    class ListId <<record>>
+    class TaskId <<record>>
+    class Username <<record>> {
+      + {static} of(raw : String) : Username
+    }
+    class PasswordHash <<record>>
+    class ListName <<record>> {
+      + {static} MAX_LENGTH : int = 40
+      + {static} of(raw : String) : ListName
+    }
+    class TaskTitle <<record>> {
+      + {static} MAX_LENGTH : int = 80
+      + {static} of(raw : String) : TaskTitle
+    }
+    class Deadline <<record>> {
+      + {static} parse(raw : String, today : LocalDate) : Deadline
+      + isBefore(day : LocalDate) : boolean
+    }
+    enum Priority {
+      LOW
+      MEDIUM
+      HIGH
+      + {static} parse(raw : String) : Priority
+    }
+    enum TaskStatus {
+      UNDONE
+      DONE
+      + {static} parse(raw : String) : TaskStatus
+    }
+  }
+  package "exception" {
+    abstract class DomainException
+    class ValidationException
+    class BusinessRuleException
+  }
+}
+
+User "1" -- "0..*" TodoList : owns >
+TodoList "1" *-- "0..*" Task : contains >
+User *-- UserId
+User *-- Username
+User *-- PasswordHash
+TodoList *-- ListId
+TodoList *-- ListName
+Task *-- TaskId
+Task *-- TaskTitle
+Task *-- Priority
+Task *-- "0..1" Deadline
+Task *-- TaskStatus
+DomainException <|-- ValidationException
+DomainException <|-- BusinessRuleException
+@enduml

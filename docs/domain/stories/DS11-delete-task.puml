@@ -1,0 +1,31 @@
+@startuml DS11-delete-task
+title DS11 Delete task (happy path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "User" as User
+rectangle "task" as task <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "confirmation" as confirmation <<work object>>
+rectangle "confirmation" as confirmation_2 <<work object>>
+rectangle "task" as task_4 <<work object>>
+rectangle "to-do list" as to_do_list <<work object>>
+User --> task : (1) selects (any status)
+task --> To_Do_App : (1) in
+To_Do_App --> confirmation : (2) asks for
+confirmation --> User : (2) from
+User --> confirmation_2 : (3) confirms
+To_Do_App --> task_4 : (4) removes
+task_4 --> to_do_list : (4) from
+@enduml

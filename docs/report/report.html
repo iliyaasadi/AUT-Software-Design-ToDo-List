@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<title>گزارش میان‌ترم عملی: مدیریت کارهای روزانه، ایلیا اسدی</title>
+<style>
+@page { size: A4; margin: 2cm 2cm 2.2cm 2cm;
+  @bottom-center { content: counter(page); font-family: 'B Nazanin'; font-size: 12pt; } }
+@page :first { @bottom-center { content: none; } }
+html { direction: rtl; }
+body { font-family: 'B Nazanin', 'Times New Roman', 'Liberation Serif', serif; font-size: 14pt; line-height: 1.75; color: #111; text-align: justify; }
+h1 { font-size: 22pt; color: #0b3d6b; border-bottom: 2px solid #0b3d6b; padding-bottom: 4px; margin-top: 0.6em; }
+h2 { font-size: 17pt; color: #0b3d6b; margin-top: 1em; }
+h3 { font-size: 14.5pt; margin: 0.4em 0 0.2em; }
+.pb { page-break-before: always; }
+h1 { page-break-after: avoid; } h2, h3 { page-break-after: avoid; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 9.5pt; direction: ltr; unicode-bidi: isolate; background: #f2f4f7; padding: 0 3px; border-radius: 3px; }
+.ltr { direction: ltr; unicode-bidi: isolate; text-align: left; }
+a { color: #0b5cad; text-decoration: none; }
+table { width: 100%; border-collapse: collapse; margin: 0.6em 0; font-size: 12.5pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #9aa7b5; padding: 3px 6px; vertical-align: top; text-align: right; }
+th { background: #dde7f1; }
+table.small { font-size: 11.5pt; } table.small code { font-size: 8.5pt; }
+td.ok { color: #137333; font-weight: bold; text-align: center; }
+td.ltr { text-align: left; font-family: 'DejaVu Sans Mono', monospace; font-size: 8.5pt; line-height: 1.5; }
+figure { margin: 0.5em 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 10.5cm; }
+figure.wide img { max-height: 14cm; }
+figure.mid img { max-height: 13cm; }
+figure.tall img { max-height: 19cm; }
+figure.small img { max-height: 8cm; }
+figure.rot { page-break-before: always; } figure.rot img { max-width: 100%; max-height: 21.5cm; }
+figure.rot2 img { max-width: 100%; max-height: 21cm; }
+table code { overflow-wrap: anywhere; word-break: break-word; }
+figcaption { font-size: 12pt; color: #444; }
+.pair { page-break-inside: avoid; }
+pre.ltrblock { direction: ltr; text-align: left; font-family: 'DejaVu Sans Mono', monospace; font-size: 9pt; background: #f4f6f8; border: 1px solid #ccd; padding: 8px; line-height: 1.4; white-space: pre-wrap; page-break-inside: avoid; }
+ul, ol { padding-right: 1.4em; padding-left: 0; }
+ol.decisions li { margin-bottom: 0.35em; }
+.cover { text-align: center; page-break-after: always; padding-top: 0.5cm; }
+.cover .logo { width: 5.5cm; }
+.cover .c1 { font-size: 19pt; font-weight: bold; margin-top: 0.35em; }
+.cover .c2 { font-size: 15pt; margin-top: 0.25em; }
+.cover .ctitle { font-size: 30pt; font-weight: bold; margin-top: 1em; color: #0b3d6b; }
+.cover .csub { font-size: 19pt; margin-top: 0.2em; }
+table.cinfo { width: 78%; margin: 1.4em auto 0; font-size: 14pt; }
+table.cinfo td:first-child { background: #eef3f8; width: 32%; font-weight: bold; }
+table.cinfo td.ltr { font-family: 'DejaVu Sans Mono', monospace; font-size: 9.5pt; text-align: left; vertical-align: middle; }
+.toc { page-break-after: always; }
+p.url { text-align: left; font-family: 'DejaVu Sans Mono', monospace; font-size: 10.5pt; }
+.toc ol { list-style: none; font-size: 16pt; line-height: 2.1; }
+</style></head><body>
+
+<section class="cover">
+  <img class="logo" src="assets/aut-logo.png">
+  <div class="c1">دانشکده ریاضی و علوم کامپیوتر</div>
+  <div class="c1">درس اصول طراحی نرم‌افزار</div>
+  <div class="c2">استاد درس: دکتر هانیه فلاح</div>
+  <div class="c2">سرتدریسیار: امیرمحمد ذاکر</div>
+  <div class="ctitle">گزارش میان‌ترم عملی فردی</div>
+  <div class="csub">مدیریت کارهای روزانه (To Do List)</div>
+  <table class="cinfo">
+    <tr><td>نام و نام خانوادگی</td><td>ایلیا اسدی</td></tr>
+    <tr><td>شماره دانشجویی</td><td>۴۰۲۱۳۴۰۵</td></tr>
+    <tr><td>لینک مخزن</td><td class="ltr" dir="ltr"><a href="https://github.com/iliyaasadi/AUT-Software-Design-ToDo-List">https://github.com/iliyaasadi/AUT-Software-Design-ToDo-List</a></td></tr>
+    <tr><td>تاریخ</td><td>۱۱ دی ۱۴۰۵</td></tr>
+  </table>
+</section>
+<section class="toc"><h1>فهرست مطالب</h1><ol><li><a href="#s1">۱. معرفی پروژه و مشخصات</a></li><li><a href="#s2">۲. مرحله اول: طراحی دامنه</a></li><li><a href="#s3">۳. مرحله دوم: پیاده‌سازی اولیه</a></li><li><a href="#s4">۴. مرحله سوم: بازطراحی و معماری</a></li><li><a href="#s5">۵. نتایج بررسی رفتار پیش و پس از بازطراحی</a></li><li><a href="#s6">۶. مرحله چهارم: نمودارهای UML</a></li><li><a href="#s7">۷. مرحله پنجم: مدیریت نسخه با Git</a></li><li><a href="#s8">۸. تصمیم‌های طراحی</a></li><li><a href="#s9">۹. راهنمای اجرا و ساختار پروژه</a></li></ol></section>
+<h1 id="s1">۱. معرفی پروژه و مشخصات</h1>
+<p>این پروژه یک برنامه مدیریت کارهای روزانه با رابط خط فرمان است که به زبان جاوا و با ذخیره‌سازی درون‌حافظه‌ای نوشته شده است.
+هر کاربر پس از ثبت‌نام و ورود می‌تواند فهرست‌هایی برای موضوعات مختلف بسازد، به هر فهرست کار اضافه کند، کارها را ویرایش، انجام‌شده یا حذف کند
+و کارهای عقب‌افتاده‌اش را از همه فهرست‌ها یک‌جا ببیند. هر دوازده داستان کاربری صورت پروژه پیاده‌سازی شده‌اند.</p>
+<table>
+<tr><th>مورد</th><th>مقدار</th></tr>
+<tr><td>زبان و نسخه</td><td>جاوا ۱۷ یا بالاتر (آزمایش‌شده با JDK ۲۱)</td></tr>
+<tr><td>کتابخانه خارجی</td><td>ندارد (فقط کتابخانه استاندارد جاوا)</td></tr>
+<tr><td>ذخیره‌سازی</td><td>درون‌حافظه‌ای، در قالب پیاده‌سازی‌های <code dir="ltr">InMemory*Repository</code></td></tr>
+<tr><td>رابط کاربری</td><td>منوی خط فرمان؛ شماره هر گزینه برابر شماره داستان کاربری است</td></tr>
+<tr><td>آزمون</td><td>۱۸ آزمون واحد و ۱۳ سناریوی خط فرمان برای مقایسه رفتار</td></tr>
+<tr><td>مخزن</td><td class="ltr" dir="ltr"><a href="https://github.com/iliyaasadi/AUT-Software-Design-ToDo-List">https://github.com/iliyaasadi/AUT-Software-Design-ToDo-List</a></td></tr>
+</table>
+<p>پیام‌های برنامه به انگلیسی هستند تا در ترمینال به درستی و بدون به هم ریختگی راست به چپ نمایش داده شوند.
+پیام «مورد یافت نشد» صورت پروژه در برنامه به صورت <code dir="ltr">Item not found.</code> نمایش داده می‌شود.</p>
+
+<h1 id="s2">۲. مرحله اول: طراحی دامنه</h1>
+<h2>۲.۱ داستان‌های دامنه</h2>
+<p>برای هر داستان کاربری یک داستان دامنه (Domain Story) رسم شده است. در این نمودارها سه نقش وجود دارد:
+<b>Guest</b> (مهمان)، <b>User</b> (کاربر واردشده) و <b>To Do App</b> (سامانه). اشیای کاری با جعبه‌های زرد و برچسب
+<code dir="ltr">«work object»</code> و فعالیت‌ها با پیکان‌های شماره‌دار نشان داده شده‌اند؛ هر جمله داستان با یک شماره مثل (۱)، (۲) و ... خوانده می‌شود.
+مسیر اصلی (happy path) و مسیرهای جایگزین در فایل‌های جداگانه رسم شده‌اند. مسیرهای جایگزین با شماره‌هایی مثل <code dir="ltr">1a</code> و <code dir="ltr">2b</code>
+نشان می‌دهند از کدام قدم مسیر اصلی جدا شده‌اند. فایل‌های اصلی در پوشه <code dir="ltr">docs/domain/stories</code> با پسوند <code dir="ltr">.puml</code> قرار دارند.</p>
+<div class="pair"><h3>داستان ۱: ثبت‌نام</h3><figure class=""><img src="../domain/stories/DS01-register.png"><figcaption>مسیر اصلی داستان ۱ (ثبت‌نام)</figcaption></figure><figure class=""><img src="../domain/stories/DS01-register-alt.png"><figcaption>مسیرهای جایگزین داستان ۱</figcaption></figure></div><div class="pair"><h3>داستان ۲: ورود</h3><figure class=""><img src="../domain/stories/DS02-login.png"><figcaption>مسیر اصلی داستان ۲ (ورود)</figcaption></figure><figure class=""><img src="../domain/stories/DS02-login-alt.png"><figcaption>مسیرهای جایگزین داستان ۲</figcaption></figure></div><div class="pair"><h3>داستان ۳: خروج</h3><figure class=""><img src="../domain/stories/DS03-logout.png"><figcaption>مسیر اصلی داستان ۳ (خروج)</figcaption></figure></div><div class="pair"><h3>داستان ۴: ایجاد فهرست</h3><figure class=""><img src="../domain/stories/DS04-create-list.png"><figcaption>مسیر اصلی داستان ۴ (ایجاد فهرست)</figcaption></figure><figure class=""><img src="../domain/stories/DS04-create-list-alt.png"><figcaption>مسیرهای جایگزین داستان ۴</figcaption></figure></div><div class="pair"><h3>داستان ۵: مشاهده فهرست‌ها</h3><figure class=""><img src="../domain/stories/DS05-view-lists.png"><figcaption>مسیر اصلی داستان ۵ (مشاهده فهرست‌ها)</figcaption></figure><figure class=""><img src="../domain/stories/DS05-view-lists-alt.png"><figcaption>مسیرهای جایگزین داستان ۵</figcaption></figure></div><div class="pair"><h3>داستان ۶: حذف فهرست</h3><figure class=""><img src="../domain/stories/DS06-delete-list.png"><figcaption>مسیر اصلی داستان ۶ (حذف فهرست)</figcaption></figure><figure class=""><img src="../domain/stories/DS06-delete-list-alt.png"><figcaption>مسیرهای جایگزین داستان ۶</figcaption></figure></div><div class="pair"><h3>داستان ۷: افزودن کار</h3><figure class=""><img src="../domain/stories/DS07-add-task.png"><figcaption>مسیر اصلی داستان ۷ (افزودن کار)</figcaption></figure><figure class=""><img src="../domain/stories/DS07-add-task-alt.png"><figcaption>مسیرهای جایگزین داستان ۷</figcaption></figure></div><div class="pair"><h3>داستان ۸: مشاهده کارهای یک فهرست</h3><figure class=""><img src="../domain/stories/DS08-view-tasks.png"><figcaption>مسیر اصلی داستان ۸ (مشاهده کارهای یک فهرست)</figcaption></figure><figure class=""><img src="../domain/stories/DS08-view-tasks-alt.png"><figcaption>مسیرهای جایگزین داستان ۸</figcaption></figure></div><div class="pair"><h3>داستان ۹: ویرایش کار</h3><figure class=""><img src="../domain/stories/DS09-edit-task.png"><figcaption>مسیر اصلی داستان ۹ (ویرایش کار)</figcaption></figure><figure class=""><img src="../domain/stories/DS09-edit-task-alt.png"><figcaption>مسیرهای جایگزین داستان ۹</figcaption></figure></div><div class="pair"><h3>داستان ۱۰: تغییر وضعیت کار</h3><figure class=""><img src="../domain/stories/DS10-change-status.png"><figcaption>مسیر اصلی داستان ۱۰ (تغییر وضعیت کار)</figcaption></figure><figure class=""><img src="../domain/stories/DS10-change-status-alt.png"><figcaption>مسیرهای جایگزین داستان ۱۰</figcaption></figure></div><div class="pair"><h3>داستان ۱۱: حذف کار</h3><figure class=""><img src="../domain/stories/DS11-delete-task.png"><figcaption>مسیر اصلی داستان ۱۱ (حذف کار)</figcaption></figure><figure class=""><img src="../domain/stories/DS11-delete-task-alt.png"><figcaption>مسیرهای جایگزین داستان ۱۱</figcaption></figure></div><div class="pair"><h3>داستان ۱۲: مشاهده کارهای عقب‌افتاده</h3><figure class=""><img src="../domain/stories/DS12-overdue.png"><figcaption>مسیر اصلی داستان ۱۲ (مشاهده کارهای عقب‌افتاده)</figcaption></figure><figure class=""><img src="../domain/stories/DS12-overdue-alt.png"><figcaption>مسیرهای جایگزین داستان ۱۲</figcaption></figure></div><div class="pair"><h3>محدودیت مشترک داستان‌های ۴ تا ۱۲</h3><figure class=""><img src="../domain/stories/DS00-shared-not-found.png"><figcaption>شناسه ناموجود یا متعلق به کاربر دیگر: نمایش «مورد یافت نشد» بدون تغییر داده‌ها</figcaption></figure></div>
+<h2 class="pb">۲.۲ مدل دامنه</h2>
+<p>مدل دامنه سه موجودیت و ده شیء مقداری دارد. موجودیت‌ها هویت (شناسه) و چرخه عمر دارند؛ اشیای مقداری تغییرناپذیرند و
+قواعد اعتبارسنجی خودشان را در سازنده یا متد کارخانه‌ای بررسی می‌کنند. به این ترتیب هیچ نام فهرست یا عنوان کار نامعتبری ساخته نمی‌شود.</p>
+<table>
+<tr><th>عنصر</th><th>نوع</th><th>قواعد و توضیح</th></tr>
+<tr><td><code dir="ltr">User</code></td><td>موجودیت</td><td>شناسه، نام کاربری و هش رمز عبور؛ رمز عبور خام هرگز نگه‌داری نمی‌شود</td></tr>
+<tr><td><code dir="ltr">TodoList</code></td><td>موجودیت</td><td>متعلق به یک کاربر؛ نام آن در میان فهرست‌های همان کاربر یکتاست</td></tr>
+<tr><td><code dir="ltr">Task</code></td><td>موجودیت</td><td>متعلق به یک فهرست؛ وضعیت اولیه <code dir="ltr">UNDONE</code>؛ فقط در وضعیت انجام‌نشده ویرایش‌پذیر است</td></tr>
+<tr><td><code dir="ltr">UserId, ListId, TaskId</code></td><td>شیء مقداری</td><td>شناسه‌های یکتا، جدا از هم تا اشتباه گرفتن آن‌ها در کد ممکن نباشد</td></tr>
+<tr><td><code dir="ltr">Username</code></td><td>شیء مقداری</td><td>پس از حذف فاصله‌های ابتدا و انتها نباید خالی باشد</td></tr>
+<tr><td><code dir="ltr">PasswordHash</code></td><td>شیء مقداری</td><td>رمز عبور هش‌شده با نمک (salt) تصادفی</td></tr>
+<tr><td><code dir="ltr">ListName</code></td><td>شیء مقداری</td><td>پس از حذف فاصله‌ها بین ۱ تا ۴۰ نویسه</td></tr>
+<tr><td><code dir="ltr">TaskTitle</code></td><td>شیء مقداری</td><td>پس از حذف فاصله‌ها بین ۱ تا ۸۰ نویسه؛ عنوان تکراری مجاز است</td></tr>
+<tr><td><code dir="ltr">Deadline</code></td><td>شیء مقداری</td><td>تاریخ معتبر میلادی با قالب <code dir="ltr">yyyy-MM-dd</code> که پیش از امروز نباشد</td></tr>
+<tr><td><code dir="ltr">Priority</code></td><td>شیء مقداری (enum)</td><td><code dir="ltr">LOW</code>، <code dir="ltr">MEDIUM</code> یا <code dir="ltr">HIGH</code></td></tr>
+<tr><td><code dir="ltr">TaskStatus</code></td><td>شیء مقداری (enum)</td><td><code dir="ltr">UNDONE</code> (انجام‌نشده) یا <code dir="ltr">DONE</code> (انجام‌شده)</td></tr>
+</table>
+<p>روابط: هر کاربر صفر یا چند فهرست دارد (<code dir="ltr">1 .. 0..*</code>) و هر فهرست صفر یا چند کار دارد. رابطه فهرست و کار از نوع ترکیب (composition) است،
+چون کار بدون فهرست معنا ندارد. برای حفظ استقلال تجمع‌ها، کار فقط شناسه فهرست (<code dir="ltr">listId</code>) و فهرست فقط شناسه مالک (<code dir="ltr">ownerId</code>) را نگه می‌دارد.</p>
+<figure class="rot"><img src="assets/domain-model-rotated.png"><figcaption>مدل دامنه (چرخانده‌شده برای خوانایی؛ فایل اصلی: docs/domain/domain-model.puml): موجودیت‌ها، اشیای مقداری، روابط و تعدد آن‌ها، فیلدها و امضای متدها</figcaption></figure>
+
+<h1 id="s3" class="pb">۳. مرحله دوم: پیاده‌سازی اولیه</h1>
+<p>نسخه اولیه با جاوا، رابط خط فرمان و ذخیره‌سازی درون‌حافظه‌ای ساخته شد و چهار بخش مدل، سرویس، رابط کاربری و راه‌اندازی در بسته‌های جدا قرار گرفتند.
+این نسخه در شاخه <code dir="ltr">feature/initial-implementation</code> ثبت شد و برچسب <code dir="ltr">v0.1.0</code> روی آخرین کامیت آن قرار گرفت تا در مرحله بعد مبنای مقایسه رفتار باشد.</p>
+<table>
+<tr><th>بسته</th><th>کلاس‌ها</th><th>مسئولیت</th></tr>
+<tr><td><code dir="ltr">model</code></td><td><code dir="ltr">User, TodoList, Task, Priority, TaskStatus</code></td><td>داده‌های دامنه با getter و setter</td></tr>
+<tr><td><code dir="ltr">service</code></td><td><code dir="ltr">TodoService, ServiceException, ListSummary, OverdueTask</code></td><td>همه قواعد هر دوازده داستان، هش رمز عبور و نگه‌داری داده‌ها در <code dir="ltr">Map</code></td></tr>
+<tr><td><code dir="ltr">ui</code></td><td><code dir="ltr">ConsoleUI</code></td><td>منو، خواندن ورودی و چاپ نتیجه</td></tr>
+<tr><td><code dir="ltr">bootstrap</code></td><td><code dir="ltr">Main</code></td><td>ساخت سرویس و رابط کاربری و اجرای برنامه</td></tr>
+</table>
+<p>این نسخه کار می‌کند، اما چند مشکل طراحی دارد که در مرحله سوم برطرف شدند:</p>
+<ul>
+<li>کلاس <code dir="ltr">TodoService</code> همزمان مسئول احراز هویت، فهرست‌ها، کارها، اعتبارسنجی، هش رمز عبور و ذخیره داده است (نقض اصل تک‌مسئولیتی).</li>
+<li>سرویس مستقیم به <code dir="ltr">Map</code>های خودش وابسته است و واسط مخزن ندارد؛ تغییر روش ذخیره‌سازی یعنی تغییر سرویس (نقض اصل وارونگی وابستگی).</li>
+<li>مدل‌ها setter عمومی دارند و قواعدی مثل «کار انجام‌شده ویرایش نمی‌شود» در خود مدل نیست، پس هر کدی می‌تواند آن را دور بزند.</li>
+<li>رابط کاربری شیء <code dir="ltr">Task</code> قابل تغییر را از سرویس می‌گیرد و می‌تواند بدون عبور از سرویس آن را تغییر دهد.</li>
+<li>افزودن گزینه جدید به منو نیازمند تغییر <code dir="ltr">switch</code> در <code dir="ltr">ConsoleUI</code> است (نقض اصل باز و بسته).</li>
+</ul>
+
+<h1 id="s4" class="pb">۴. مرحله سوم: بازطراحی و معماری</h1>
+<h2>۴.۱ معماری لایه‌ای</h2>
+<p>برنامه در چهار لایه اصلی و دو بخش کمکی سازمان‌دهی شد. جهت وابستگی همیشه از بالا به پایین است و هیچ لایه پایینی لایه بالایی را نمی‌شناسد.</p>
+<table>
+<tr><th>لایه</th><th>بسته</th><th>محتوا</th><th>مجاز است به</th></tr>
+<tr><td>نمایش (cli)</td><td><code dir="ltr">ir.aut.todo.cli</code></td><td><code dir="ltr">CommandLineApp</code>، <code dir="ltr">ConsoleIO</code>، واسط <code dir="ltr">Command</code> و دوازده فرمان</td><td>سرویس‌ها و DTOها</td></tr>
+<tr><td>سرویس</td><td><code dir="ltr">ir.aut.todo.service</code></td><td><code dir="ltr">AuthService</code>، <code dir="ltr">TodoListService</code>، <code dir="ltr">TaskService</code>، <code dir="ltr">OverdueTaskService</code>، <code dir="ltr">OwnershipGuard</code>، <code dir="ltr">Session</code></td><td>واسط‌های مخزن و دامنه</td></tr>
+<tr><td>مخزن</td><td><code dir="ltr">ir.aut.todo.repository</code></td><td>سه واسط مخزن و پیاده‌سازی درون‌حافظه‌ای هر کدام</td><td>دامنه</td></tr>
+<tr><td>دامنه</td><td><code dir="ltr">ir.aut.todo.domain</code></td><td>موجودیت‌ها، اشیای مقداری و استثناهای دامنه</td><td>هیچ لایه‌ای</td></tr>
+<tr><td>زیرساخت</td><td><code dir="ltr">ir.aut.todo.infrastructure</code></td><td><code dir="ltr">Pbkdf2PasswordHasher</code></td><td>واسط <code dir="ltr">PasswordHasher</code></td></tr>
+<tr><td>راه‌اندازی</td><td><code dir="ltr">ir.aut.todo.bootstrap</code></td><td><code dir="ltr">Main</code>: تنها جایی که کلاس‌های مشخص را می‌سازد و به هم وصل می‌کند</td><td>همه</td></tr>
+</table>
+<p>دو قاعده خواسته‌شده در صورت پروژه برقرار است: cli هیچ ارجاعی به مخزن ندارد و فقط از طریق سرویس به داده‌ها می‌رسد؛ و هر سرویس وابستگی‌هایش
+به مخزن را از طریق سازنده و با نوع واسط دریافت می‌کند، مثلا سازنده <code dir="ltr">TaskService(TaskRepository, CurrentUserProvider, OwnershipGuard, Clock)</code>.</p>
+
+<h2 class="pb">۴.۲ مسئولیت cli، سرویس و مخزن در هر داستان</h2>
+<table class="small">
+<tr><th>داستان</th><th>cli</th><th>سرویس</th><th>مخزن</th></tr>
+<tr><td>۱ ثبت‌نام</td><td><code dir="ltr">RegisterCommand</code>: خواندن نام کاربری و رمز، چاپ نتیجه</td><td><code dir="ltr">AuthService.register</code>: حذف فاصله و بررسی خالی نبودن نام، الزامی بودن رمز، یکتایی نام، حداقل ۸ نویسه، هش رمز</td><td><code dir="ltr">UserRepository</code>: <code dir="ltr">existsByUsername, nextId, save</code></td></tr>
+<tr><td>۲ ورود</td><td><code dir="ltr">LoginCommand</code>: خواندن مشخصات، چاپ خوش‌آمد یا خطا</td><td><code dir="ltr">AuthService.login</code>: یافتن کاربر، بررسی هش، باز کردن <code dir="ltr">Session</code>؛ در خطا کاربر مهمان می‌ماند</td><td><code dir="ltr">UserRepository.findByUsername</code></td></tr>
+<tr><td>۳ خروج</td><td><code dir="ltr">LogoutCommand</code>؛ <code dir="ltr">CommandLineApp</code> فرمان‌های نیازمند ورود را برای مهمان اجرا نمی‌کند</td><td><code dir="ltr">AuthService.logout</code>؛ همه سرویس‌های فهرست و کار <code dir="ltr">requireUserId</code> را صدا می‌زنند</td><td>ندارد</td></tr>
+<tr><td>۴ ایجاد فهرست</td><td><code dir="ltr">CreateListCommand</code>: خواندن نام، چاپ شناسه</td><td><code dir="ltr">TodoListService.createList</code>: قواعد <code dir="ltr">ListName</code> و یکتایی نام برای همان کاربر</td><td><code dir="ltr">TodoListRepository</code>: <code dir="ltr">existsByOwnerAndName, nextId, save</code></td></tr>
+<tr><td>۵ مشاهده فهرست‌ها</td><td><code dir="ltr">ViewListsCommand</code>: جدول یا پیام نبود فهرست</td><td><code dir="ltr">TodoListService.listSummaries</code>: شمارش کارهای انجام‌نشده (صفر برای فهرست خالی)</td><td><code dir="ltr">findByOwner</code> و <code dir="ltr">countByListAndStatus</code></td></tr>
+<tr><td>۶ حذف فهرست</td><td><code dir="ltr">DeleteListCommand</code>: خواندن شناسه</td><td><code dir="ltr">TodoListService.deleteList</code>: بررسی مالکیت، رد فهرست غیرخالی با ذکر دلیل</td><td><code dir="ltr">findById, deleteById</code> و <code dir="ltr">countByList</code></td></tr>
+<tr><td>۷ افزودن کار</td><td><code dir="ltr">AddTaskCommand</code>: خواندن شناسه فهرست، عنوان، اولویت و مهلت</td><td><code dir="ltr">TaskService.addTask</code>: قواعد <code dir="ltr">TaskTitle</code>، <code dir="ltr">Priority</code> و <code dir="ltr">Deadline</code>؛ وضعیت اولیه انجام‌نشده</td><td><code dir="ltr">TaskRepository</code>: <code dir="ltr">nextId, save</code></td></tr>
+<tr><td>۸ مشاهده کارها</td><td><code dir="ltr">ViewTasksCommand</code>: جدول، «No deadline» و پیام فهرست خالی</td><td><code dir="ltr">TaskService.tasksOfList</code>: بررسی مالکیت و تبدیل به <code dir="ltr">TaskDetails</code></td><td><code dir="ltr">TaskRepository.findByList</code></td></tr>
+<tr><td>۹ ویرایش کار</td><td><code dir="ltr">EditTaskCommand</code>: نمایش مقادیر فعلی و خواندن مقادیر جدید</td><td><code dir="ltr">TaskService.editTask</code>: فقط کار انجام‌نشده؛ اول همه مقادیر اعتبارسنجی، سپس <code dir="ltr">Task.edit</code></td><td><code dir="ltr">findById, save</code></td></tr>
+<tr><td>۱۰ تغییر وضعیت</td><td><code dir="ltr">ChangeStatusCommand</code>: خواندن done یا undone</td><td><code dir="ltr">TaskService.changeStatus</code>: <code dir="ltr">Task.changeStatus</code> وضعیت فعلی را رد می‌کند</td><td><code dir="ltr">findById, save</code></td></tr>
+<tr><td>۱۱ حذف کار</td><td><code dir="ltr">DeleteTaskCommand</code>: گرفتن تأیید؛ هر پاسخی جز y یا yes یعنی انصراف</td><td><code dir="ltr">TaskService.deleteTask</code>: بررسی مالکیت، در هر دو وضعیت</td><td><code dir="ltr">findById, deleteById</code></td></tr>
+<tr><td>۱۲ کارهای عقب‌افتاده</td><td><code dir="ltr">ViewOverdueCommand</code>: جدول همراه نام فهرست</td><td><code dir="ltr">OverdueTaskService.overdueTasks</code>: <code dir="ltr">Task.isOverdue(today)</code>، مرتب‌سازی بر اساس مهلت و سپس شناسه</td><td><code dir="ltr">findByOwner</code> و <code dir="ltr">findByList</code></td></tr>
+<tr><td>محدودیت مشترک</td><td>چاپ <code dir="ltr">Error: Item not found.</code></td><td><code dir="ltr">OwnershipGuard</code>: شناسه ناموجود و شناسه کاربر دیگر هر دو <code dir="ltr">NotFoundException</code></td><td><code dir="ltr">findById</code> برای شناسه ناموجود <code dir="ltr">Optional.empty()</code> برمی‌گرداند</td></tr>
+</table>
+
+<h2>۴.۳ رعایت اصول SOLID</h2>
+<table>
+<tr><th>اصل</th><th>نحوه رعایت در کد</th></tr>
+<tr><td>تک‌مسئولیتی (SRP)</td><td>سرویس بزرگ اولیه به چهار سرویس تقسیم شد؛ هر گزینه منو یک کلاس فرمان دارد؛ اعتبارسنجی در اشیای مقداری، هش رمز در <code dir="ltr">Pbkdf2PasswordHasher</code>، بررسی مالکیت در <code dir="ltr">OwnershipGuard</code> و خواندن و نوشتن ترمینال در <code dir="ltr">ConsoleIO</code> است.</td></tr>
+<tr><td>باز و بسته (OCP)</td><td><code dir="ltr">CommandLineApp</code> فهرستی از <code dir="ltr">Command</code> می‌گیرد؛ برای گزینه جدید فقط یک کلاس فرمان نوشته و در <code dir="ltr">Main</code> ثبت می‌شود و حلقه منو تغییر نمی‌کند. برای ذخیره‌سازی جدید هم فقط یک پیاده‌سازی مخزن اضافه می‌شود.</td></tr>
+<tr><td>جایگزینی لیسکوف (LSP)</td><td>هر پیاده‌سازی مخزن باید قرارداد مستند واسط را رعایت کند؛ سرویس‌ها فقط به قرارداد تکیه دارند. در آزمون واحد یک مخزن خراب جایگزین شده و رفتار سرویس همچنان درست است.</td></tr>
+<tr><td>تفکیک واسط (ISP)</td><td>به جای یک واسط بزرگ، سه واسط مخزن کوچک، <code dir="ltr">PasswordHasher</code> و <code dir="ltr">CurrentUserProvider</code> وجود دارد. سرویس‌های فهرست و کار فقط <code dir="ltr">CurrentUserProvider</code> (خواندنی) را می‌بینند و نمی‌توانند نشست را باز یا بسته کنند.</td></tr>
+<tr><td>وارونگی وابستگی (DIP)</td><td>سرویس‌ها به انتزاع‌ها (<code dir="ltr">*Repository</code>، <code dir="ltr">PasswordHasher</code>، <code dir="ltr">CurrentUserProvider</code> و <code dir="ltr">java.time.Clock</code>) وابسته‌اند و آن‌ها را از سازنده می‌گیرند. فقط <code dir="ltr">Main</code> کلاس‌های مشخص را می‌شناسد.</td></tr>
+</table>
+
+<h2>۴.۴ قرارداد واسط‌های مخزن</h2>
+<p>قرارداد هر متد در Javadoc واسط‌های <code dir="ltr">UserRepository</code>، <code dir="ltr">TodoListRepository</code> و <code dir="ltr">TaskRepository</code> نوشته شده است. قواعد کلی قرارداد:</p>
+<ul>
+<li>آرگومان‌ها نباید null باشند، وگرنه <code dir="ltr">NullPointerException</code> پرتاب می‌شود.</li>
+<li><b>نتیجه خالی خطا نیست:</b> متدهای جست‌وجو اگر چیزی پیدا نکنند <code dir="ltr">Optional.empty()</code> یا فهرست خالی (هرگز null) برمی‌گردانند.</li>
+<li><b>خطای دسترسی به داده جداست:</b> فقط وقتی خود محل ذخیره‌سازی در دسترس نباشد <code dir="ltr">DataAccessException</code> پرتاب می‌شود و هیچ داده‌ای تغییر نمی‌کند. رابط کاربری این خطا را با پیامی جدا از «مورد یافت نشد» نشان می‌دهد.</li>
+<li><code dir="ltr">deleteById</code> در صورت حذف <code dir="ltr">true</code> و اگر شناسه وجود نداشته باشد <code dir="ltr">false</code> برمی‌گرداند.</li>
+<li><code dir="ltr">findByOwner</code> و <code dir="ltr">findByList</code> نتیجه را به ترتیب صعودی شناسه برمی‌گردانند.</li>
+<li><code dir="ltr">TaskRepository</code> نسخه مستقل (کپی) کار را برمی‌گرداند؛ تغییر آن فقط با <code dir="ltr">save</code> ذخیره می‌شود. این کار تضمین می‌کند عملیات ردشده داده‌ها را تغییر ندهد.</li>
+</ul>
+<table class="small">
+<tr><th>واسط</th><th>متدها</th><th>پیاده‌سازی درون‌حافظه‌ای</th></tr>
+<tr><td><code dir="ltr">UserRepository</code></td><td><code dir="ltr">nextId(), save(User), findById(UserId): Optional, findByUsername(Username): Optional, existsByUsername(Username)</code></td><td><code dir="ltr">InMemoryUserRepository</code></td></tr>
+<tr><td><code dir="ltr">TodoListRepository</code></td><td><code dir="ltr">nextId(), save(TodoList), findById(ListId): Optional, findByOwner(UserId): List, existsByOwnerAndName(UserId, ListName), deleteById(ListId): boolean</code></td><td><code dir="ltr">InMemoryTodoListRepository</code></td></tr>
+<tr><td><code dir="ltr">TaskRepository</code></td><td><code dir="ltr">nextId(), save(Task), findById(TaskId): Optional, findByList(ListId): List, countByList(ListId), countByListAndStatus(ListId, TaskStatus), deleteById(TaskId): boolean</code></td><td><code dir="ltr">InMemoryTaskRepository</code></td></tr>
+</table>
+
+<h1 id="s5" class="pb">۵. نتایج بررسی رفتار پیش و پس از بازطراحی</h1>
+<p>برای اطمینان از حفظ رفتار، برای هر داستان کاربری یک سناریوی خط فرمان در پوشه <code dir="ltr">tests/scenarios</code> نوشته شد که مسیر اصلی و مسیرهای جایگزین
+آن داستان را اجرا می‌کند (مثلا برای ثبت‌نام: نام خالی، رمز خالی، رمز ۷ نویسه‌ای، نام تکراری پس از حذف فاصله و رمز دقیقا ۸ نویسه‌ای).
+کلاس <code dir="ltr">ScenarioRunner</code> هر سناریو را با ورودی‌های یکسان و ساعت یکسان به متد <code dir="ltr">Main.run</code> می‌دهد و کل خروجی را ذخیره می‌کند.
+در سناریوی داستان ۱۲ با دستور <code dir="ltr">@today</code> روز جاری جلو برده می‌شود تا کارها عقب‌افتاده شوند.</p>
+<p>اسکریپت <code dir="ltr">scripts/compare-behavior.sh</code> کد نسخه اولیه را از برچسب <code dir="ltr">v0.1.0</code> و کد فعلی را جداگانه کامپایل می‌کند، هر سیزده سناریو را روی هر دو
+اجرا و خروجی‌ها را با <code dir="ltr">diff</code> مقایسه می‌کند. خروجی نسخه اولیه در <code dir="ltr">tests/expected</code> نگه‌داری می‌شود.</p>
+<table class="small">
+<tr><th>داستان</th><th>سناریو</th><th>پیش از بازطراحی (v0.1.0)</th><th>پس از بازطراحی</th><th>نتیجه</th></tr>
+<tr><td>۱ ثبت‌نام</td><td><code dir="ltr">s01-register.txt</code></td><td><code dir="ltr">TodoService.register</code></td><td><code dir="ltr">AuthService.register + Username</code></td><td class='ok'>یکسان</td></tr><tr><td>۲ ورود</td><td><code dir="ltr">s02-login.txt</code></td><td><code dir="ltr">TodoService.login</code></td><td><code dir="ltr">AuthService.login + Session</code></td><td class='ok'>یکسان</td></tr><tr><td>۳ خروج</td><td><code dir="ltr">s03-logout.txt</code></td><td><code dir="ltr">TodoService.logout / ConsoleUI</code></td><td><code dir="ltr">AuthService.logout + Access.USER</code></td><td class='ok'>یکسان</td></tr><tr><td>۴ ایجاد فهرست</td><td><code dir="ltr">s04-create-list.txt</code></td><td><code dir="ltr">TodoService.createList</code></td><td><code dir="ltr">TodoListService.createList + ListName</code></td><td class='ok'>یکسان</td></tr><tr><td>۵ مشاهده فهرست‌ها</td><td><code dir="ltr">s05-view-lists.txt</code></td><td><code dir="ltr">TodoService.getLists</code></td><td><code dir="ltr">TodoListService.listSummaries</code></td><td class='ok'>یکسان</td></tr><tr><td>۶ حذف فهرست</td><td><code dir="ltr">s06-delete-list.txt</code></td><td><code dir="ltr">TodoService.deleteList</code></td><td><code dir="ltr">TodoListService.deleteList</code></td><td class='ok'>یکسان</td></tr><tr><td>۷ افزودن کار</td><td><code dir="ltr">s07-add-task.txt</code></td><td><code dir="ltr">TodoService.addTask</code></td><td><code dir="ltr">TaskService.addTask + value objects</code></td><td class='ok'>یکسان</td></tr><tr><td>۸ مشاهده کارها</td><td><code dir="ltr">s08-view-tasks.txt</code></td><td><code dir="ltr">TodoService.getTasks</code></td><td><code dir="ltr">TaskService.tasksOfList</code></td><td class='ok'>یکسان</td></tr><tr><td>۹ ویرایش کار</td><td><code dir="ltr">s09-edit-task.txt</code></td><td><code dir="ltr">TodoService.editTask</code></td><td><code dir="ltr">TaskService.editTask + Task.edit</code></td><td class='ok'>یکسان</td></tr><tr><td>۱۰ تغییر وضعیت</td><td><code dir="ltr">s10-change-status.txt</code></td><td><code dir="ltr">TodoService.changeStatus</code></td><td><code dir="ltr">TaskService.changeStatus</code></td><td class='ok'>یکسان</td></tr><tr><td>۱۱ حذف کار</td><td><code dir="ltr">s11-delete-task.txt</code></td><td><code dir="ltr">TodoService.deleteTask</code></td><td><code dir="ltr">TaskService.deleteTask</code></td><td class='ok'>یکسان</td></tr><tr><td>۱۲ کارهای عقب‌افتاده</td><td><code dir="ltr">s12-overdue.txt</code></td><td><code dir="ltr">TodoService.getOverdueTasks</code></td><td><code dir="ltr">OverdueTaskService</code></td><td class='ok'>یکسان</td></tr><tr><td>محدودیت مشترک ۴ تا ۱۲</td><td><code dir="ltr">s13-access-control.txt</code></td><td><code dir="ltr">TodoService.getList/getTask</code></td><td><code dir="ltr">OwnershipGuard</code></td><td class='ok'>یکسان</td></tr>
+</table>
+<p><b>نتیجه:</b> هر سیزده خروجی، بایت به بایت یکسان هستند؛ یعنی پیام‌ها، ترتیب پرسش‌ها، قالب جدول‌ها و رد یا پذیرش هر درخواست پس از بازطراحی تغییری نکرده است.</p>
+<p>علاوه بر این، ۱۸ آزمون واحد در <code dir="ltr">UnitTests.java</code> قواعد دامنه و سرویس‌ها را مستقیم بررسی می‌کنند: یکتایی نام کاربری پس از حذف فاصله، ذخیره نشدن رمز به صورت خام،
+ماندن در حالت مهمان پس از ورود ناموفق، «همه یا هیچ» بودن ویرایش، رد وضعیت فعلی، ترتیب کارهای عقب‌افتاده، تمایز نتیجه خالی از <code dir="ltr">DataAccessException</code> و اینکه پس از خطای
+دسترسی به داده چیزی ذخیره نمی‌شود. برای اطمینان از کارایی آزمون‌ها، حد طول نام فهرست موقتا به ۴۱ تغییر داده شد و آزمون مربوط شکست خورد؛ سپس تغییر برگردانده شد.</p>
+<pre class="ltrblock" dir="ltr">$ ./test.sh
+== Unit tests
+18 passed, 0 failed
+== Behaviour comparison (initial version v0.1.0 vs current)
+s01-register.out         SAME
+...
+s13-access-control.out   SAME</pre>
+
+<h1 id="s6" class="pb">۶. مرحله چهارم: نمودارهای UML</h1>
+<p>همه نمودارها با PlantUML و مطابق کد نهایی رسم شده‌اند و فایل‌های اصلی آن‌ها در <code dir="ltr">docs/uml</code> قرار دارد.</p>
+<h2>۶.۱ نمودار کلاس</h2>
+<p>نمودار کامل همه کلاس‌ها، واسط‌ها و رکوردهای کد نهایی را در بسته‌های خودشان نشان می‌دهد. چون این نمودار بزرگ است، در صفحه بعد به صورت چرخانده آمده و
+نسخه SVG آن برای بزرگ‌نمایی در مخزن موجود است. پس از آن سه نمای جداگانه برای هر لایه آمده است که از همان فایل مشترک <code dir="ltr">class-diagram-model.iuml</code> ساخته می‌شوند.</p>
+<figure class="rot"><img src="assets/class-diagram-rotated.png"><figcaption>نمودار کلاس کامل کد نهایی (چرخانده‌شده)</figcaption></figure>
+<figure class="wide"><img src="../uml/class-diagram-domain.png"><figcaption>نمای ۱: لایه دامنه</figcaption></figure>
+<figure class="rot2"><img src="../uml/class-diagram-service.png"><figcaption>نمای ۲: لایه‌های سرویس، مخزن و زیرساخت</figcaption></figure>
+<figure class="wide"><img src="../uml/class-diagram-cli.png"><figcaption>نمای ۳: لایه cli و راه‌اندازی</figcaption></figure>
+<h2 class="pb">۶.۲ نمودار شیء</h2>
+<p>وضعیت اشیا پس از یک جلسه کوتاه: دو کاربر، سه فهرست (نام Work برای دو کاربر مجاز است) و سه کار که یکی از آن‌ها در روز ۲۰۲۷-۰۱-۱۱ عقب‌افتاده است.</p>
+<figure class="wide"><img src="../uml/object-diagram.png"><figcaption>نمودار شیء</figcaption></figure>
+<h2>۶.۳ نمودارهای فعالیت</h2>
+<figure class="wide"><img src="../uml/activity-main-menu.png"><figcaption>حلقه اصلی منو و بررسی دسترسی</figcaption></figure>
+<figure class="mid"><img src="../uml/activity-add-task.png"><figcaption>افزودن کار (داستان ۷)</figcaption></figure>
+<figure class="tall"><img src="../uml/activity-edit-task.png"><figcaption>ویرایش کار به صورت همه یا هیچ (داستان ۹)</figcaption></figure>
+<h2>۶.۴ نمودار کامپوننت</h2>
+<figure class="wide"><img src="../uml/component-diagram.png"><figcaption>نمودار کامپوننت</figcaption></figure>
+<h2>۶.۵ نمودار استقرار</h2>
+<figure class="small"><img src="../uml/deployment-diagram.png"><figcaption>نمودار استقرار</figcaption></figure>
+<h2 class="pb">۶.۶ نمودارهای توالی (امتیازی)</h2>
+<figure class="wide"><img src="../uml/sequence-edit-task.png"><figcaption>نمودار توالی ویرایش موفق کار</figcaption></figure>
+<figure class="wide"><img src="../uml/sequence-login.png"><figcaption>نمودار توالی ورود: یک بار رمز اشتباه و سپس ورود موفق</figcaption></figure>
+
+<h1 id="s7" class="pb">۷. مرحله پنجم: مدیریت نسخه با Git</h1>
+<p>مخزن شخصی پروژه در GitHub در نشانی زیر قرار دارد:</p>
+<p class="url" dir="ltr"><a href="https://github.com/iliyaasadi/AUT-Software-Design-ToDo-List">https://github.com/iliyaasadi/AUT-Software-Design-ToDo-List</a></p>
+<p>روند کار به این صورت است:</p>
+<ol>
+<li>شاخه <code dir="ltr">main</code> با کامیت <code dir="ltr">init: initialize repository with readme and gitignore</code> ساخته شد و شاخه <code dir="ltr">develop</code> از آن جدا شد.</li>
+<li>برای هر مرحله یک شاخه جدا از <code dir="ltr">develop</code> ساخته شد (جدول زیر).</li>
+<li>هر شاخه با یک Pull Request در <code dir="ltr">develop</code> ادغام شد (ادغام از نوع merge commit تا تاریخچه هر مرحله دیده شود).</li>
+<li>در پایان نسخه نهایی با یک Pull Request از <code dir="ltr">develop</code> به <code dir="ltr">main</code> منتقل شد.</li>
+</ol>
+<p>هر تغییر مستقل با پیام انگلیسی و فعل امری در قالب <code dir="ltr">&lt;type&gt;: &lt;short summary&gt;</code> ثبت شده است؛ نوع‌ها از مجموعه
+<code dir="ltr">init | feat | fix | style | refactor | docs | test | chore</code> انتخاب شده‌اند و خلاصه هیچ کامیتی از ۷۲ نویسه بیشتر نیست.</p>
+<table class="small">
+<tr><th>شاخه</th><th>مرحله</th><th>کامیت‌ها (به ترتیب)</th></tr>
+<tr><td><code dir="ltr">feature/domain-design</code></td><td>مرحله ۱: طراحی دامنه</td><td class='ltr' dir='ltr'>docs: add alternative-path domain stories<br>docs: add happy-path domain stories for all user stories<br>docs: add domain model with entities and value objects</td></tr><tr><td><code dir="ltr">feature/initial-implementation</code></td><td>مرحله ۲: پیاده‌سازی اولیه (برچسب v0.1.0)</td><td class='ltr' dir='ltr'>feat: add domain model classes for users, lists and tasks<br>feat: implement in-memory todo service for all user stories<br>feat: add menu-based command line interface<br>feat: add application bootstrap with configurable clock<br>chore: add build and run scripts</td></tr><tr><td><code dir="ltr">feature/refactor-architecture</code></td><td>مرحله ۳: بازطراحی و معماری</td><td class='ltr' dir='ltr'>test: add CLI scenario runner with baseline transcripts of v0.1.0<br>refactor: introduce domain entities and value objects with validation<br>refactor: add repository interfaces with contracts and in-memory impls<br>refactor: split todo service into auth, list, task and overdue services<br>refactor: extract password hashing behind PasswordHasher interface<br>refactor: add command-based cli layer that talks only to services<br>refactor: wire layers in composition root and remove monolithic classes<br>test: add dependency-free unit tests for domain, services and repos<br>docs: document layer responsibilities, SOLID and behaviour comparison</td></tr><tr><td><code dir="ltr">feature/uml-diagrams</code></td><td>مرحله ۴: نمودارهای UML</td><td class='ltr' dir='ltr'>docs: add class diagram of the final code<br>docs: add object diagram<br>docs: add activity diagrams for menu loop, add task and edit task<br>docs: add component and deployment diagrams<br>docs: add sequence diagrams for edit task and login<br>docs: add per-layer views of the class diagram</td></tr><tr><td><code dir="ltr">feature/delivery</code></td><td>مرحله ۶: تحویل (README و گزارش)</td><td class='ltr' dir='ltr'>docs: write readme with run guide and project structure<br>chore: add script that publishes branches and pull requests<br>fix: retry pull request merges and avoid non-portable xargs flag<br>docs: add persian report in pdf and html<br>docs: add persian report in pdf and html</td></tr>
+</table>
+<p>مرحله پنجم (Git) خودش شاخه جدا ندارد، چون روند کار با همه شاخه‌ها و Pull Requestها انجام شده است.
+اسکریپت <code dir="ltr">scripts/publish-to-github.sh</code> این روند را با GitHub CLI اجرا می‌کند: مخزن را می‌سازد، <code dir="ltr">main</code> و <code dir="ltr">develop</code> را ارسال می‌کند،
+هر شاخه مرحله را روی آخرین <code dir="ltr">develop</code> قرار می‌دهد، برایش Pull Request می‌سازد و ادغام می‌کند و در پایان Pull Request نهایی <code dir="ltr">develop</code> به <code dir="ltr">main</code> را ادغام می‌کند.</p>
+
+<h1 id="s8" class="pb">۸. تصمیم‌های طراحی</h1>
+<ol class="decisions">
+<li><b>شماره گزینه منو برابر شماره داستان:</b> همه گزینه‌ها همیشه نمایش داده می‌شوند تا معیار داستان ۳ قابل مشاهده باشد: مهمان با انتخاب گزینه‌های ۴ تا ۱۲ پیام <code dir="ltr">You must log in first.</code> می‌گیرد. این بررسی در سرویس‌ها هم تکرار شده است تا اگر رابط کاربری دیگری ساخته شود، قاعده دور زده نشود.</li>
+<li><b>پیام یکسان برای ناموجود و متعلق به دیگری:</b> <code dir="ltr">OwnershipGuard</code> هر دو حالت را <code dir="ltr">NotFoundException</code> می‌کند تا وجود شناسه‌های کاربران دیگر فاش نشود.</li>
+<li><b>اعتبارسنجی در اشیای مقداری:</b> <code dir="ltr">ListName</code>، <code dir="ltr">TaskTitle</code>، <code dir="ltr">Deadline</code> و بقیه در سازنده خود قواعد را بررسی می‌کنند؛ پس شیء نامعتبر ساخته نمی‌شود و قواعد در یک جا تعریف شده‌اند.</li>
+<li><b>همه یا هیچ:</b> در ویرایش کار، اول همه مقادیر جدید به شیء مقداری تبدیل و بررسی می‌شوند و فقط در صورت موفقیت <code dir="ltr">Task.edit</code> صدا زده می‌شود. مخزن کار هم کپی برمی‌گرداند تا تغییر بدون <code dir="ltr">save</code> ذخیره نشود. در همه عملیات، اعتبارسنجی پیش از هر تغییری انجام می‌شود.</li>
+<li><b>شمارش نویسه:</b> طول نام و عنوان بر اساس code point شمرده می‌شود تا متن فارسی و ایموجی درست شمرده شوند. مقایسه نام کاربری و نام فهرست به حروف کوچک و بزرگ حساس است.</li>
+<li><b>رمز عبور:</b> با PBKDF2-HMAC-SHA256، ۶۵۵۳۶ تکرار و نمک تصادفی ۱۶ بایتی هش می‌شود و مقایسه با <code dir="ltr">MessageDigest.isEqual</code> انجام می‌شود. ورودی فقط فاصله به عنوان رمز خالی در نظر گرفته می‌شود. ترتیب بررسی ثبت‌نام: نام خالی، رمز خالی، نام تکراری، طول رمز.</li>
+<li><b>تاریخ امروز قابل تزریق است:</b> سرویس‌ها <code dir="ltr">java.time.Clock</code> را از سازنده می‌گیرند. این کار آزمون داستان ۱۲ را ممکن می‌کند و با گزینه <code dir="ltr">-Dtodo.today=yyyy-MM-dd</code> می‌توان برنامه را در روز دیگری اجرا کرد. مهلتی برابر با امروز مجاز و عقب‌افتاده نیست.</li>
+<li><b>ورودی اولویت و وضعیت:</b> اولویت به صورت low و medium و high (بدون حساسیت به حروف)، عدد ۱ تا ۳ یا واژه‌های فارسی کم، متوسط و زیاد پذیرفته می‌شود. وضعیت با done یا undone وارد می‌شود. در ویرایش، خالی گذاشتن یعنی حفظ مقدار فعلی و <code dir="ltr">-</code> یعنی حذف مهلت.</li>
+<li><b>تأیید حذف کار:</b> فقط پاسخ y یا yes حذف می‌کند و هر پاسخ دیگر انصراف حساب می‌شود تا حذف ناخواسته رخ ندهد.</li>
+<li><b>الگوی Command در cli:</b> هر گزینه منو یک کلاس با سطح دسترسی (<code dir="ltr">GUEST</code>، <code dir="ltr">USER</code> یا <code dir="ltr">ANY</code>) است و بررسی دسترسی یک بار در <code dir="ltr">CommandLineApp</code> انجام می‌شود.</li>
+<li><b>DTO به جای موجودیت:</b> سرویس‌ها به cli رکوردهای فقط خواندنی (<code dir="ltr">TaskDetails</code>، <code dir="ltr">ListSummary</code>، <code dir="ltr">OverdueTaskView</code>) می‌دهند تا cli نتواند بدون سرویس داده را تغییر دهد.</li>
+<li><b>بدون کتابخانه خارجی:</b> برای اجرای ساده روی هر سیستم، ساخت با <code dir="ltr">javac</code> و اسکریپت انجام می‌شود و آزمون‌ها به کتابخانه آزمون نیاز ندارند.</li>
+</ol>
+
+<h1 id="s9" class="pb">۹. راهنمای اجرا و ساختار پروژه</h1>
+<p>پیش‌نیاز: JDK نسخه ۱۷ یا بالاتر و Bash (ترمینال macOS یا لینوکس، یا Git Bash در ویندوز).</p>
+<pre class="ltrblock" dir="ltr">git clone https://github.com/iliyaasadi/AUT-Software-Design-ToDo-List.git
+cd AUT-Software-Design-ToDo-List
+./build.sh                         # compile into out/classes
+./run.sh                           # start the menu
+./run.sh -Dtodo.today=2027-01-15   # optional: run as if today were another day
+./test.sh                          # unit tests + behaviour comparison</pre>
+<p>نمونه‌ای از اجرای برنامه:</p>
+<pre class="ltrblock" dir="ltr">[Logged in as ali]
+ 1. Register          7. Add task
+ 2. Login             8. View tasks of a list
+ 3. Logout            9. Edit task
+ 4. Create list      10. Change task status
+ 5. View lists       11. Delete task
+ 6. Delete list      12. View overdue tasks
+ 0. Exit
+Choose an option: 5
+ID    | Name                                     | Remaining
+1     | Work                                     | 2
+2     | Empty                                    | 0</pre>
+<p>ساختار پوشه‌ها:</p>
+<pre class="ltrblock" dir="ltr">src/main/java/ir/aut/todo/
+  bootstrap/        Main (composition root)
+  cli/              CommandLineApp, ConsoleIO, Command, Access
+    command/        RegisterCommand ... ViewOverdueCommand (12 classes)
+  service/          AuthService, TodoListService, TaskService, OverdueTaskService,
+                    OwnershipGuard, Session, CurrentUserProvider, PasswordHasher
+    dto/            ListSummary, TaskDetails, OverdueTaskView, NewTask, TaskChanges
+  repository/       UserRepository, TodoListRepository, TaskRepository, DataAccessException
+    inmemory/       InMemory*Repository
+  domain/model/     User, TodoList, Task and value objects
+  domain/exception/ DomainException, ValidationException, BusinessRuleException
+  infrastructure/   Pbkdf2PasswordHasher
+src/test/java/ir/aut/todo/   scenario/ScenarioRunner, unit/UnitTests
+tests/                       scenarios/*.txt, expected/*.out
+docs/                        domain/, architecture/, behavior/, uml/, report/
+scripts/                     compare-behavior.sh, publish-to-github.sh</pre>
+
+</body></html>

@@ -1,0 +1,42 @@
+# Story 10: change status
+1
+ali
+password123
+2
+ali
+password123
+4
+Work
+7
+1
+A
+low
+
+7
+1
+B
+low
+
+5
+# setting the current status is rejected
+10
+1
+undone
+10
+1
+done
+5
+10
+1
+done
+10
+1
+finished
+# back to not done
+10
+1
+undone
+5
+10
+9
+0
