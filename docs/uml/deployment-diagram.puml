@@ -1,0 +1,21 @@
+@startuml deployment-diagram
+title Deployment Diagram
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+
+node "User computer\n(macOS / Linux / Windows)" as pc {
+  node "Terminal" as term
+  node "Java Runtime Environment 17+" <<execution environment>> as jre {
+    artifact "out/classes\n(ir.aut.todo.*)" as app
+    component "JVM heap:\nin-memory repositories\n(users, lists, tasks)" as heap
+  }
+}
+node "GitHub" <<cloud>> as gh {
+  artifact "source repository\n(main, develop, feature/*)" as repo
+}
+actor User
+User --> term : keyboard
+term --> app : stdin / stdout (UTF-8)
+app --> heap : reads / writes
+repo ..> app : git clone + build.sh
+@enduml

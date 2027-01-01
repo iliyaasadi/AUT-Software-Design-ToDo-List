@@ -1,0 +1,39 @@
+@startuml component-diagram
+title Component Diagram
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam componentStyle uml2
+
+package "To Do List application (todo-cli)" {
+  [CLI\n(ir.aut.todo.cli)] as CLI
+  [Services\n(ir.aut.todo.service)] as SVC
+  [Domain Model\n(ir.aut.todo.domain)] as DOM
+  [Repository Interfaces\n(ir.aut.todo.repository)] as REPO
+  [In-Memory Repositories\n(ir.aut.todo.repository.inmemory)] as MEM
+  [Password Hasher\n(ir.aut.todo.infrastructure)] as HASH
+  [Bootstrap\n(ir.aut.todo.bootstrap)] as BOOT
+
+  interface "AuthService\nTodoListService\nTaskService\nOverdueTaskService" as ISVC
+  interface "UserRepository\nTodoListRepository\nTaskRepository" as IREPO
+  interface PasswordHasher as IHASH
+  interface Command as ICMD
+}
+
+SVC - ISVC
+CLI ..> ISVC : uses
+CLI - ICMD
+SVC ..> IREPO : uses
+REPO - IREPO
+MEM ..|> IREPO
+SVC - IHASH
+HASH ..|> IHASH
+SVC ..> DOM
+REPO ..> DOM
+MEM ..> DOM
+BOOT ..> CLI : wires
+BOOT ..> SVC : wires
+BOOT ..> MEM : wires
+BOOT ..> HASH : wires
+actor "Terminal user" as user
+user --> CLI : stdin / stdout
+@enduml
