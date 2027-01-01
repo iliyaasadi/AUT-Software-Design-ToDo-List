@@ -7,8 +7,4 @@ javac -encoding UTF-8 -d out/test $(find src/main/java src/test/java -name '*.ja
 echo "== Unit tests"
 java -cp out/test ir.aut.todo.unit.UnitTests
 echo "== Behaviour comparison (initial version v0.1.0 vs current)"
-if git rev-parse -q --verify v0.1.0 >/dev/null; then
-  scripts/compare-behavior.sh
-else
-  echo "tag v0.1.0 not found; skipping comparison"
-fi
+scripts/compare-behavior.sh
