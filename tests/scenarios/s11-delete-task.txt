@@ -1,0 +1,41 @@
+# Story 11: delete task
+1
+ali
+password123
+2
+ali
+password123
+4
+Work
+7
+1
+Keep me
+low
+
+7
+1
+Remove me
+high
+
+10
+2
+done
+# cancel keeps the task
+11
+1
+n
+8
+1
+# any other answer also cancels
+11
+1
+maybe
+# delete a done task
+11
+2
+yes
+8
+1
+11
+2
+0

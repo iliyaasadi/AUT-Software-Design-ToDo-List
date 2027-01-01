@@ -1,0 +1,21 @@
+# Story 2: login
+1
+ali
+password123
+# wrong password keeps the person a guest
+2
+ali
+wrongpass1
+4
+# unknown username
+2
+nobody
+password123
+# success
+2
+ali
+password123
+# already logged in
+2
+3
+0

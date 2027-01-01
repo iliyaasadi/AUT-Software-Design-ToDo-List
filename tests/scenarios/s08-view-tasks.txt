@@ -1,0 +1,29 @@
+# Story 8: view tasks of a list
+1
+ali
+password123
+2
+ali
+password123
+4
+Work
+8
+1
+7
+1
+Write report
+high
+2027-01-20
+7
+1
+Call mom
+low
+
+10
+1
+done
+8
+1
+8
+42
+0

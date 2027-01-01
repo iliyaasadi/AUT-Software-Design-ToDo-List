@@ -1,0 +1,27 @@
+# Story 3: logout
+1
+ali
+password123
+2
+ali
+password123
+4
+Home
+3
+# every operation of stories 4-12 needs a new login
+4
+5
+6
+7
+8
+9
+10
+11
+12
+# logout as guest
+3
+2
+ali
+password123
+5
+0

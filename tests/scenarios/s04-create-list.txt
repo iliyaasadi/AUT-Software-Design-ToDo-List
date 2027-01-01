@@ -1,0 +1,38 @@
+# Story 4: create list
+1
+ali
+password123
+2
+ali
+password123
+# empty name (only spaces)
+4
+   
+# 41 characters
+4
+abcdefghijabcdefghijabcdefghijabcdefghijk
+# exactly 40 characters
+4
+abcdefghijabcdefghijabcdefghijabcdefghij
+# trimmed name
+4
+  Work  
+# duplicate name for the same user
+4
+Work
+# Persian name, counted by characters
+4
+کارهای خانه
+5
+3
+# another user may use the same name
+1
+sara
+password123
+2
+sara
+password123
+4
+Work
+5
+0

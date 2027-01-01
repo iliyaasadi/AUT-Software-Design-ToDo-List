@@ -1,0 +1,39 @@
+# Story 6: delete list
+1
+ali
+password123
+2
+ali
+password123
+4
+Work
+4
+Empty
+7
+1
+Only task
+low
+
+10
+1
+done
+# a list with a done task cannot be deleted
+6
+1
+# missing id
+6
+99
+# not a number
+6
+abc
+6
+2
+5
+# delete after removing the task
+11
+1
+y
+6
+1
+5
+0
