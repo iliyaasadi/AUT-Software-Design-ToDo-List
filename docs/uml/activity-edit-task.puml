@@ -1,0 +1,50 @@
+@startuml activity-edit-task
+title Activity Diagram: edit task (story 9, all or nothing)\nvalues are checked in this order; the first error stops the edit
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+start
+:read task id;
+if (task exists and belongs to user?) then (no)
+  :show "Item not found.";
+  stop
+endif
+if (status is DONE?) then (yes)
+  :show "Only tasks that are not done can be edited.";
+  stop
+endif
+:show current values;
+:read new title, priority, deadline;
+if (new title empty?) then (yes)
+  :keep title;
+elseif (valid TaskTitle (1..80)?) then (yes)
+  :use new title;
+else (no)
+  #pink:title error;
+endif
+if (new priority empty?) then (yes)
+  :keep priority;
+elseif (valid Priority?) then (yes)
+  :use new priority;
+else (no)
+  #pink:priority error;
+endif
+if (new deadline empty?) then (yes)
+  :keep deadline;
+elseif ("-"?) then (yes)
+  :remove deadline;
+elseif (valid date, not before today?) then (yes)
+  :use new deadline;
+else (no)
+  #pink:deadline error;
+endif
+if (any value invalid?) then (yes)
+  :show the first validation error;
+  note right: nothing is saved
+  stop
+else (no)
+  :task.edit(title, priority, deadline);
+  :taskRepository.save(task);
+  :show "Task updated.";
+  stop
+endif
+@enduml
