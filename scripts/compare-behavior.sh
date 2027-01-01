@@ -1,15 +1,12 @@
 #!/usr/bin/env bash
-# Runs every CLI scenario in tests/scenarios against a baseline version (default: tag v0.1.0,
-# the initial implementation) and against the current working tree, then diffs the transcripts.
+# Runs every CLI scenario in tests/scenarios against a baseline version (default: the last
+# commit of the initial implementation) and against the current working tree, then diffs the transcripts.
 # Usage: scripts/compare-behavior.sh [baseline-ref]
-# Without the tag (for example in a fresh clone), the last commit of the initial
-# implementation is found by its commit message.
+# The initial implementation ends with the commit "chore: add build and run scripts";
+# it is found by that message, so no tag is needed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-BASELINE="${1:-v0.1.0}"
-if ! git rev-parse -q --verify "$BASELINE^{commit}" >/dev/null; then
-  BASELINE=$(git log --all --format='%H %s' | grep -m1 ' chore: add build and run scripts$' | cut -d' ' -f1)
-fi
+BASELINE="${1:-$(git log --all --format='%H %s' | grep -m1 ' chore: add build and run scripts$' | cut -d' ' -f1)}"
 WORK=out/compare
 rm -rf "$WORK"
 mkdir -p "$WORK/before-src" "$WORK/before" "$WORK/after"

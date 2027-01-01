@@ -70,11 +70,6 @@ pr_url=$(gh pr create --base main --head develop --title "Release: final version
          --body "Moves the final version from develop to main.")
 merge_pr "$pr_url" "Merge pull request from develop (final version)"
 
-# 5. Tag of the initial implementation (used by scripts/compare-behavior.sh).
-init_sha=$(git log origin/develop --format='%H %s' | grep 'chore: add build and run scripts' | head -1 | cut -d' ' -f1)
-git tag -f -a v0.1.0 "$init_sha" -m "Initial implementation"
-git push -f origin v0.1.0
-
 git checkout -q main && git pull -q origin main
 echo
 echo "Done: https://github.com/$OWNER/$REPO_NAME"
