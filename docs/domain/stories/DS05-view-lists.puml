@@ -1,0 +1,29 @@
+@startuml DS05-view-lists
+title DS05 View lists (happy path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "User" as User
+rectangle "own lists" as own_lists <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "tasks" as tasks <<work object>>
+rectangle "to-do list" as to_do_list <<work object>>
+rectangle "to-do list" as to_do_list_2 <<work object>>
+User --> own_lists : (1) asks for
+own_lists --> To_Do_App : (1) from
+To_Do_App --> tasks : (2) counts not-done
+tasks --> to_do_list : (2) of each
+To_Do_App --> to_do_list_2 : (3) shows id, name and remaining count of
+to_do_list_2 --> User : (3) to
+@enduml

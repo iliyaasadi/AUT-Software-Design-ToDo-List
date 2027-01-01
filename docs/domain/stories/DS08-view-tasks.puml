@@ -1,0 +1,28 @@
+@startuml DS08-view-tasks
+title DS08 View tasks of a list (happy path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "User" as User
+rectangle "to-do list" as to_do_list <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "task" as task <<work object>>
+rectangle "task" as task_2 <<work object>>
+User --> to_do_list : (1) selects
+to_do_list --> To_Do_App : (1) in
+To_Do_App --> task : (2) collects every
+task --> to_do_list : (2) of
+To_Do_App --> task_2 : (3) shows id, title, priority, deadline ('No deadline') and status of
+task_2 --> User : (3) to
+@enduml

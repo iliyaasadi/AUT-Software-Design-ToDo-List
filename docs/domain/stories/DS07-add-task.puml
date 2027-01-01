@@ -1,0 +1,33 @@
+@startuml DS07-add-task
+title DS07 Add task (happy path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "User" as User
+rectangle "to-do list" as to_do_list <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "task" as task <<work object>>
+rectangle "task" as task_2 <<work object>>
+rectangle "task" as task_3 <<work object>>
+rectangle "new task id" as new_task_id <<work object>>
+User --> to_do_list : (1) selects
+to_do_list --> To_Do_App : (1) in
+User --> task : (2) enters title, priority and optional deadline of
+task --> To_Do_App : (2) into
+To_Do_App --> task_2 : (3) validates title (1..80), priority (low/medium/high) and deadline (>= today) of
+To_Do_App --> task_3 : (4) adds 'not done'
+task_3 --> to_do_list : (4) with a unique id to
+To_Do_App --> new_task_id : (5) shows
+new_task_id --> User : (5) to
+@enduml
