@@ -44,7 +44,7 @@ Dates use the `yyyy-MM-dd` format.
 ```
 * unit tests: `src/test/java/ir/aut/todo/unit/UnitTests.java` (no test library needed)
 * behaviour comparison: `scripts/compare-behavior.sh` runs the 13 scripted sessions in `tests/scenarios`
-  against the initial version (tag `v0.1.0`) and the current code and diffs the transcripts
+  against the initial version (last commit of stage 2) and the current code and diffs the transcripts
   (results in [`docs/behavior`](docs/behavior/README.md)).
 
 ## Project structure
@@ -69,7 +69,7 @@ Dates use the `yyyy-MM-dd` format.
 ├── src/test/java/ir/aut/todo/
 │   ├── scenario/ScenarioRunner.java scripted CLI sessions
 │   └── unit/UnitTests.java
-├── tests/scenarios, tests/expected  scenario inputs and baseline transcripts (v0.1.0)
+├── tests/scenarios, tests/expected  scenario inputs and baseline transcripts (initial version)
 └── docs/
     ├── domain/                      domain stories and domain model (PlantUML)
     ├── architecture/                layers, responsibilities per story, SOLID
@@ -90,7 +90,7 @@ constructors; only `bootstrap.Main` knows concrete classes. Details:
 | Stage | Branch |
 |---|---|
 | 1 Domain design | `feature/domain-design` |
-| 2 Initial implementation (tag `v0.1.0`) | `feature/initial-implementation` |
+| 2 Initial implementation | `feature/initial-implementation` |
 | 3 Layered + SOLID refactoring | `feature/refactor-architecture` |
 | 4 UML diagrams | `feature/uml-diagrams` |
 | 6 Delivery (README, report) | `feature/delivery` |

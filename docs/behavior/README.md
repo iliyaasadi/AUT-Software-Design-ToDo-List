@@ -1,11 +1,12 @@
 # Behaviour before and after the refactoring
 
-Command: `scripts/compare-behavior.sh` (baseline = tag `v0.1.0`, the initial implementation).
+Command: `scripts/compare-behavior.sh` (baseline = the initial implementation, i.e. the last commit of stage 2,
+`chore: add build and run scripts`).
 Each scenario in `tests/scenarios` is run against both versions with the same inputs and the same clock;
-the transcripts of `v0.1.0` are kept in `tests/expected`.
+the transcripts of the initial version are kept in `tests/expected`.
 
 ```
-Baseline: v0.1.0   Current: working tree
+Baseline: adefb7f chore: add build and run scripts   Current: working tree
 s01-register.out         SAME
 s02-login.out            SAME
 s03-logout.out           SAME
