@@ -1,0 +1,31 @@
+@startuml sequence-login
+title Sequence Diagram: login (story 2, wrong password then success)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+autonumber
+actor User
+participant ":LoginCommand" as cmd
+participant ":AuthService" as auth
+participant ":UserRepository" as repo
+participant ":PasswordHasher" as hasher
+participant ":Session" as session
+
+User -> cmd : username, password
+cmd -> auth : login(" ali ", "wrongpass1")
+auth -> repo : findByUsername(Username("ali"))
+repo --> auth : Optional[ali]
+auth -> hasher : matches("wrongpass1", hash)
+hasher --> auth : false
+auth --> cmd : AuthenticationException
+cmd --> User : Error: Invalid username or password.
+note over session: still no user (guest)
+User -> cmd : username, password
+cmd -> auth : login("ali", "password123")
+auth -> repo : findByUsername(Username("ali"))
+repo --> auth : Optional[ali]
+auth -> hasher : matches("password123", hash)
+hasher --> auth : true
+auth -> session : open(ali)
+auth --> cmd : "ali"
+cmd --> User : Welcome, ali!
+@enduml

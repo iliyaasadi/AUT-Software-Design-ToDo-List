@@ -1,0 +1,46 @@
+@startuml sequence-edit-task
+title Sequence Diagram: edit task (story 9, successful scenario)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+autonumber
+actor User
+participant ":CommandLineApp" as app
+participant ":EditTaskCommand" as cmd
+participant ":ConsoleIO" as io
+participant ":TaskService" as svc
+participant ":OwnershipGuard" as guard
+participant ":Session" as session
+participant ":TaskRepository" as repo
+participant ":TodoListRepository" as lrepo
+participant "task:Task" as task
+
+User -> app : "9"
+app -> app : check access (USER)
+app -> cmd : execute(io)
+cmd -> io : askId("Task ID: ")
+io --> cmd : 1
+cmd -> svc : getEditableTask(1)
+svc -> session : requireUserId()
+session --> svc : UserId(1)
+svc -> guard : ownedTask(1, UserId(1))
+guard -> repo : findById(TaskId(1))
+repo --> guard : Optional[task copy]
+guard -> lrepo : findById(ListId(1))
+lrepo --> guard : Optional[list]
+guard --> svc : task
+svc -> task : ensureEditable()
+svc --> cmd : TaskDetails
+cmd -> io : println(current values)
+cmd -> io : ask(new title / priority / deadline)
+io --> cmd : "Final draft", "high", "2027-02-01"
+cmd -> svc : editTask(1, TaskChanges)
+svc -> guard : ownedTask(1, UserId(1))
+guard --> svc : task
+svc -> svc : TaskTitle.of, Priority.parse, Deadline.parse
+note right: all values validated\nbefore any change
+svc -> task : edit(title, priority, deadline)
+svc -> repo : save(task)
+svc --> cmd
+cmd -> io : println("Task updated.")
+io --> User : Task updated.
+@enduml

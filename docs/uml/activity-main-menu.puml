@@ -1,0 +1,32 @@
+@startuml activity-main-menu
+title Activity Diagram: main menu loop (CommandLineApp)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+start
+:print "=== To Do List ===";
+repeat
+  :print menu with [Guest] or [Logged in as name];
+  :read option;
+  if (end of input or "0"?) then (yes)
+    :print "Goodbye.";
+    stop
+  endif
+  if (option is a known command?) then (no)
+    :print "Invalid option.";
+  else (yes)
+    if (command needs login and user is guest?) then (yes)
+      :print "Error: You must log in first.";
+    elseif (register/login while logged in?) then (yes)
+      :print "Error: You are already logged in. Log out first.";
+    else (allowed)
+      :execute command (reads input, calls service);
+      if (DomainException / ServiceException?) then (yes)
+        :print "Error: " + message;
+        note right: data stays unchanged
+      else (no)
+        :print success message;
+      endif
+    endif
+  endif
+repeat while (next iteration)
+@enduml

@@ -1,0 +1,89 @@
+@startuml object-diagram
+title Object Diagram (state after a short session, today = 2027-01-11)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+
+object "session : Session" as session
+object "ali : User" as ali {
+  id = UserId(1)
+  username = "ali"
+  passwordHash = "65536:Qk1...:9fX..."
+}
+object "sara : User" as sara {
+  id = UserId(2)
+  username = "sara"
+  passwordHash = "65536:cD3...:Lm8..."
+}
+object "work : TodoList" as work {
+  id = ListId(1)
+  ownerId = UserId(1)
+  name = "Work"
+}
+object "home : TodoList" as home {
+  id = ListId(2)
+  ownerId = UserId(1)
+  name = "Home"
+}
+object "saraWork : TodoList" as sw {
+  id = ListId(3)
+  ownerId = UserId(2)
+  name = "Work"
+}
+object "t1 : Task" as t1 {
+  id = TaskId(1)
+  listId = ListId(1)
+  title = "Write report"
+  priority = HIGH
+  deadline = 2027-01-10
+  status = UNDONE
+}
+object "t2 : Task" as t2 {
+  id = TaskId(2)
+  listId = ListId(1)
+  title = "Call client"
+  priority = LOW
+  deadline = null
+  status = DONE
+}
+object "t3 : Task" as t3 {
+  id = TaskId(3)
+  listId = ListId(2)
+  title = "Buy milk"
+  priority = MEDIUM
+  deadline = 2027-01-20
+  status = UNDONE
+}
+object "userRepo : InMemoryUserRepository" as ur {
+  lastId = 2
+}
+object "listRepo : InMemoryTodoListRepository" as lr {
+  lastId = 3
+}
+object "taskRepo : InMemoryTaskRepository" as tr {
+  lastId = 3
+}
+
+session --> ali : user
+ur o-- ali
+ur o-- sara
+lr o-- work
+lr o-- home
+lr o-- sw
+tr o-- t1
+tr o-- t2
+tr o-- t3
+ali -- work : owns
+ali -- home : owns
+sara -- sw : owns
+work *-- t1
+work *-- t2
+home *-- t3
+
+note right of t1
+  overdue: UNDONE and
+  deadline before today
+end note
+note bottom of work
+  remaining (story 5) = 1
+end note
+@enduml

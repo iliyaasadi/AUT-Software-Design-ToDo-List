@@ -1,0 +1,39 @@
+@startuml activity-add-task
+title Activity Diagram: add task (story 7)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+|User|
+start
+:choose "7. Add task";
+:enter list id;
+|To Do App|
+if (id is a number?) then (no)
+  :show "Invalid ID";
+  stop
+endif
+if (list exists and belongs to user?) then (no)
+  :show "Item not found.";
+  stop
+endif
+|User|
+:enter title, priority, deadline;
+|To Do App|
+if (title 1..80 characters after trim?) then (no)
+  :show title error;
+  stop
+elseif (priority is low/medium/high?) then (no)
+  :show priority error;
+  stop
+elseif (deadline empty?) then (yes)
+  :no deadline;
+elseif (valid yyyy-MM-dd and not before today?) then (yes)
+  :deadline = date;
+else (no)
+  :show deadline error;
+  stop
+endif
+:create task with new id, status = UNDONE;
+:save task in TaskRepository;
+:show "Task added with ID n.";
+stop
+@enduml

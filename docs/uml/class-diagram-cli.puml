@@ -1,0 +1,105 @@
+@startuml class-diagram-cli
+title Class Diagram view 3: cli layer and bootstrap (services shown by name)
+' Shared content of the class diagram and its per-layer views
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+left to right direction
+
+package "ir.aut.todo.cli" {
+  class CommandLineApp {
+    - io : ConsoleIO
+    - auth : AuthService
+    - commands : Map<String, Command>
+    + CommandLineApp(io : ConsoleIO, auth : AuthService, commandList : List<Command>)
+    + start() : void
+    - printMenu() : void
+    - dispatch(choice : String) : void
+  }
+  class ConsoleIO {
+    - in : BufferedReader
+    - out : PrintStream
+    + println(text : String) : void
+    + printf(format : String, args : Object...) : void
+    + error(message : String) : void
+    + prompt(label : String) : String
+    + ask(label : String) : String
+    + askId(label : String) : Optional<Long>
+  }
+  interface Command {
+    + key() : String
+    + label() : String
+    + access() : Access
+    + execute(io : ConsoleIO) : void
+  }
+  enum Access {
+    GUEST
+    USER
+    ANY
+  }
+  class EndOfInputException
+  package "command" {
+    class RegisterCommand
+    class LoginCommand
+    class LogoutCommand
+    class CreateListCommand
+    class ViewListsCommand
+    class DeleteListCommand
+    class AddTaskCommand
+    class ViewTasksCommand
+    class EditTaskCommand
+    class ChangeStatusCommand
+    class DeleteTaskCommand
+    class ViewOverdueCommand
+    class TaskTable <<utility>> {
+      ~ {static} ROW : String
+      ~ {static} deadline(task : TaskDetails) : String
+    }
+  }
+}
+package "ir.aut.todo.bootstrap" {
+  class Main {
+    + {static} main(args : String[]) : void
+    + {static} run(input : Reader, out : PrintStream, clock : Clock) : void
+    ~ {static} createClock() : Clock
+  }
+}
+package "ir.aut.todo.service (see view 2)" {
+  class AuthService
+  class TodoListService
+  class TaskService
+  class OverdueTaskService
+}
+CommandLineApp o--> "1..*" Command
+CommandLineApp --> ConsoleIO
+CommandLineApp --> AuthService
+Command --> Access
+Command <|.. RegisterCommand
+Command <|.. LoginCommand
+Command <|.. LogoutCommand
+Command <|.. CreateListCommand
+Command <|.. ViewListsCommand
+Command <|.. DeleteListCommand
+Command <|.. AddTaskCommand
+Command <|.. ViewTasksCommand
+Command <|.. EditTaskCommand
+Command <|.. ChangeStatusCommand
+Command <|.. DeleteTaskCommand
+Command <|.. ViewOverdueCommand
+RegisterCommand --> AuthService
+LoginCommand --> AuthService
+LogoutCommand --> AuthService
+CreateListCommand --> TodoListService
+ViewListsCommand --> TodoListService
+DeleteListCommand --> TodoListService
+AddTaskCommand --> TodoListService
+AddTaskCommand --> TaskService
+ViewTasksCommand --> TaskService
+EditTaskCommand --> TaskService
+ChangeStatusCommand --> TaskService
+DeleteTaskCommand --> TaskService
+ViewOverdueCommand --> OverdueTaskService
+Main ..> CommandLineApp : creates
+@enduml

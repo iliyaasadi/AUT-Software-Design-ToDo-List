@@ -1,0 +1,4 @@
+@startuml class-diagram
+title Class Diagram (final code, all layers)
+!include class-diagram-model.iuml
+@enduml
