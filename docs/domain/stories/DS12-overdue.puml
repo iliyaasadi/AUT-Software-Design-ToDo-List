@@ -1,0 +1,30 @@
+@startuml DS12-overdue
+title DS12 View overdue tasks (happy path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "User" as User
+rectangle "tasks" as tasks <<work object>>
+rectangle "to-do lists" as to_do_lists <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "task" as task <<work object>>
+rectangle "task" as task_3 <<work object>>
+rectangle "task" as task_4 <<work object>>
+User --> tasks : (1) asks for overdue
+tasks --> to_do_lists : (1) across all own
+To_Do_App --> task : (2) selects not-done with deadline before today
+To_Do_App --> task_3 : (3) sorts by deadline then id
+To_Do_App --> task_4 : (4) shows with list name
+task_4 --> User : (4) to
+@enduml

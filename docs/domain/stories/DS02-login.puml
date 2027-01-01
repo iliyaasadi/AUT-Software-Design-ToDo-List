@@ -1,0 +1,37 @@
+@startuml DS02-login
+title DS02 Login (happy path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "Guest" as Guest
+rectangle "username and password" as username_and_password <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "account" as account <<work object>>
+rectangle "username" as username <<work object>>
+rectangle "password" as password <<work object>>
+rectangle "password hash" as password_hash <<work object>>
+rectangle "session" as session <<work object>>
+actor "User" as User
+rectangle "welcome message" as welcome_message <<work object>>
+Guest --> username_and_password : (1) enters
+username_and_password --> To_Do_App : (1) into
+To_Do_App --> account : (2) finds
+account --> username : (2) by
+To_Do_App --> password : (3) verifies
+password --> password_hash : (3) against
+To_Do_App --> session : (4) opens
+session --> User : (4) for
+To_Do_App --> welcome_message : (5) shows
+welcome_message --> User : (5) to
+@enduml

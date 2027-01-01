@@ -1,0 +1,32 @@
+@startuml DS04-create-list
+title DS04 Create list (happy path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "User" as User
+rectangle "list name" as list_name <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "list name" as list_name_2 <<work object>>
+rectangle "own lists" as own_lists <<work object>>
+rectangle "to-do list" as to_do_list <<work object>>
+rectangle "new list id" as new_list_id <<work object>>
+User --> list_name : (1) enters
+list_name --> To_Do_App : (1) into
+To_Do_App --> list_name_2 : (2) trims and checks length (1..40) of
+To_Do_App --> own_lists : (3) checks uniqueness among
+To_Do_App --> to_do_list : (4) creates
+to_do_list --> User : (4) owned by
+To_Do_App --> new_list_id : (5) shows
+new_list_id --> User : (5) to
+@enduml

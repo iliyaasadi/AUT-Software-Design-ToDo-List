@@ -1,0 +1,33 @@
+@startuml DS10-change-status
+title DS10 Change task status (happy path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "User" as User
+rectangle "task" as task <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "status (done / not done)" as status__done___not_done_ <<work object>>
+rectangle "status" as status_2 <<work object>>
+rectangle "to-do list" as to_do_list <<work object>>
+rectangle "success message" as success_message <<work object>>
+User --> task : (1) selects
+task --> To_Do_App : (1) in
+User --> status__done___not_done_ : (2) chooses new
+status__done___not_done_ --> task : (2) for
+To_Do_App --> status_2 : (3) sets
+status_2 --> task : (3) of
+To_Do_App --> to_do_list : (4) updates remaining count of
+To_Do_App --> success_message : (5) shows
+success_message --> User : (5) to
+@enduml
