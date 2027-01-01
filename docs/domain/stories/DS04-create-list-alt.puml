@@ -1,0 +1,34 @@
+@startuml DS04-create-list-alt
+title DS04 Create list (alternative paths)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "User" as User
+rectangle "list name" as list_name <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "'1..40 characters' error" as _1__40_characters__error <<work object>>
+rectangle "own list name" as own_list_name <<work object>>
+rectangle "'duplicate name' error" as _duplicate_name__error <<work object>>
+User --> list_name : (1a) enters empty or too long
+list_name --> To_Do_App : (1a) into
+To_Do_App --> _1__40_characters__error : (2a) shows
+_1__40_characters__error --> User : (2a) to
+User --> own_list_name : (1b) enters a name already used in
+own_list_name --> To_Do_App : (1b) into
+To_Do_App --> _duplicate_name__error : (2b) shows
+_duplicate_name__error --> User : (2b) to
+legend bottom
+No list is created.
+endlegend
+@enduml

@@ -1,0 +1,33 @@
+@startuml DS06-delete-list-alt
+title DS06 Delete list (alternative paths)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "To Do App" as To_Do_App
+rectangle "to-do list" as to_do_list <<work object>>
+rectangle "'item not found'" as _item_not_found_ <<work object>>
+actor "User" as User
+rectangle "task" as task <<work object>>
+rectangle "'list is not empty'" as _list_is_not_empty_ <<work object>>
+To_Do_App --> to_do_list : (2a) cannot find (missing or not own)
+To_Do_App --> _item_not_found_ : (3a) shows
+_item_not_found_ --> User : (3a) to
+To_Do_App --> task : (3b) finds at least one (done or not done)
+task --> to_do_list : (3b) in
+To_Do_App --> _list_is_not_empty_ : (4b) shows rejection reason
+_list_is_not_empty_ --> User : (4b) to
+legend bottom
+The list is kept unchanged.
+endlegend
+@enduml

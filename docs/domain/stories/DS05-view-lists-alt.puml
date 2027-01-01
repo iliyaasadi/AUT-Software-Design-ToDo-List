@@ -1,0 +1,28 @@
+@startuml DS05-view-lists-alt
+title DS05 View lists (alternative path)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "To Do App" as To_Do_App
+rectangle "to-do list" as to_do_list <<work object>>
+actor "User" as User
+rectangle "'you have no lists' message" as _you_have_no_lists__message <<work object>>
+To_Do_App --> to_do_list : (2a) finds no
+to_do_list --> User : (2a) for
+To_Do_App --> _you_have_no_lists__message : (3a) shows
+_you_have_no_lists__message --> User : (3a) to
+legend bottom
+An empty list is still shown with remaining count 0.
+endlegend
+@enduml

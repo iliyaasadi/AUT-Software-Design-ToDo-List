@@ -1,0 +1,40 @@
+@startuml DS01-register-alt
+title DS01 Register (alternative paths)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "Guest" as Guest
+rectangle "username or password" as username_or_password <<work object>>
+actor "To Do App" as To_Do_App
+rectangle "'required' error" as _required__error <<work object>>
+rectangle "username" as username <<work object>>
+rectangle "'username taken' error" as _username_taken__error <<work object>>
+rectangle "password" as password <<work object>>
+rectangle "'min 8 characters' error" as _min_8_characters__error <<work object>>
+Guest --> username_or_password : (1a) enters empty
+username_or_password --> To_Do_App : (1a) into
+To_Do_App --> _required__error : (2a) shows
+_required__error --> Guest : (2a) to
+Guest --> username : (1b) enters taken
+username --> To_Do_App : (1b) into
+To_Do_App --> _username_taken__error : (2b) shows
+_username_taken__error --> Guest : (2b) to
+Guest --> password : (1c) enters short
+password --> To_Do_App : (1c) into
+To_Do_App --> _min_8_characters__error : (2c) shows
+_min_8_characters__error --> Guest : (2c) to
+legend bottom
+In every alternative path no account is created.
+endlegend
+@enduml

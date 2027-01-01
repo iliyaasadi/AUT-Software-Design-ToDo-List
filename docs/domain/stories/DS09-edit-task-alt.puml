@@ -1,0 +1,32 @@
+@startuml DS09-edit-task-alt
+title DS09 Edit task (alternative paths)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "To Do App" as To_Do_App
+rectangle "task" as task <<work object>>
+rectangle "'only not-done tasks can be edited'" as _only_not_done_tasks_can_be_edited_ <<work object>>
+actor "User" as User
+rectangle "task" as task_b <<work object>>
+rectangle "validation error" as validation_error <<work object>>
+To_Do_App --> task : (2a) finds 'done' status of
+To_Do_App --> _only_not_done_tasks_can_be_edited_ : (3a) shows
+_only_not_done_tasks_can_be_edited_ --> User : (3a) to
+To_Do_App --> task_b : (4b) finds one invalid new value for
+To_Do_App --> validation_error : (5b) shows
+validation_error --> User : (5b) to
+legend bottom
+No change is saved (all or nothing).
+endlegend
+@enduml

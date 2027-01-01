@@ -1,0 +1,32 @@
+@startuml DS07-add-task-alt
+title DS07 Add task (alternative paths)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam rectangle {
+  BackgroundColor #FFF8DC
+  BorderColor #8B7500
+  RoundCorner 12
+}
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #1F4E79
+skinparam ArrowFontStyle bold
+
+actor "To Do App" as To_Do_App
+rectangle "to-do list" as to_do_list <<work object>>
+rectangle "'item not found'" as _item_not_found_ <<work object>>
+actor "User" as User
+rectangle "task" as task <<work object>>
+rectangle "validation error" as validation_error <<work object>>
+To_Do_App --> to_do_list : (1a) cannot find
+To_Do_App --> _item_not_found_ : (2a) shows
+_item_not_found_ --> User : (2a) to
+To_Do_App --> task : (3b) finds invalid title, priority or deadline in
+To_Do_App --> validation_error : (4b) shows
+validation_error --> User : (4b) to
+legend bottom
+No task is added.
+endlegend
+@enduml
