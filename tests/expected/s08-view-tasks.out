@@ -1,0 +1,191 @@
+=== To Do List ===
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 1
+Username: ali
+Password: password123
+Account created successfully. You can now log in.
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 2
+Username: ali
+Password: password123
+Welcome, ali!
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 4
+List name: Work
+List created with ID 1.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 8
+List ID: 1
+This list has no tasks.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title: Write report
+Priority (low/medium/high): high
+Deadline (yyyy-MM-dd, empty for none): 2027-01-20
+Task added with ID 1.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title: Call mom
+Priority (low/medium/high): low
+Deadline (yyyy-MM-dd, empty for none): 
+Task added with ID 2.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 10
+Task ID: 1
+New status (done/undone): done
+Task marked as done.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 8
+List ID: 1
+ID    | Title                          | Priority | Deadline    | Status
+1     | Write report                   | High     | 2027-01-20  | Done
+2     | Call mom                       | Low      | No deadline | Not done
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 8
+List ID: 42
+Error: Item not found.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 0
+Goodbye.

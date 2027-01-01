@@ -1,0 +1,30 @@
+# Story 1: register
+# empty username
+1
+
+password123
+# empty password
+1
+ali
+
+# short password (7 characters)
+1
+ali
+pass123
+# success; surrounding spaces are trimmed
+1
+  ali  
+password123
+# duplicate username after trimming
+1
+ali
+anotherpass
+# exactly 8 characters is enough
+1
+sara
+12345678
+# the trimmed name is used for login
+2
+ali
+password123
+0

@@ -1,0 +1,32 @@
+# Story 5: view lists with remaining counts
+1
+ali
+password123
+2
+ali
+password123
+5
+4
+Work
+4
+Empty
+7
+1
+Task A
+low
+
+7
+1
+Task B
+medium
+
+7
+1
+Task C
+high
+
+10
+2
+done
+5
+0

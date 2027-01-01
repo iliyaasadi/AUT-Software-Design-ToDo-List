@@ -1,0 +1,302 @@
+=== To Do List ===
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 1
+Username: ali
+Password: password123
+Account created successfully. You can now log in.
+
+[Guest]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 2
+Username: ali
+Password: password123
+Welcome, ali!
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 4
+List name: Work
+List created with ID 1.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 5
+Error: Item not found.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title:    
+Priority (low/medium/high): high
+Deadline (yyyy-MM-dd, empty for none): 
+Error: Title must be between 1 and 80 characters.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title: abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijk
+Priority (low/medium/high): high
+Deadline (yyyy-MM-dd, empty for none): 
+Error: Title must be between 1 and 80 characters.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title: Task
+Priority (low/medium/high): urgent
+Deadline (yyyy-MM-dd, empty for none): 
+Error: Priority must be one of: low, medium, high.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title: Task
+Priority (low/medium/high): high
+Deadline (yyyy-MM-dd, empty for none): 2027-02-30
+Error: Deadline must be a valid date in yyyy-MM-dd format.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title: Task
+Priority (low/medium/high): high
+Deadline (yyyy-MM-dd, empty for none): 01/05/2027
+Error: Deadline must be a valid date in yyyy-MM-dd format.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title: Task
+Priority (low/medium/high): high
+Deadline (yyyy-MM-dd, empty for none): 2026-12-31
+Error: Deadline cannot be before today.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title:   Pay bills  
+Priority (low/medium/high): HIGH
+Deadline (yyyy-MM-dd, empty for none): 2027-01-01
+Task added with ID 1.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title: Pay bills
+Priority (low/medium/high): متوسط
+Deadline (yyyy-MM-dd, empty for none): 
+Task added with ID 2.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 7
+List ID: 1
+Title: Read book
+Priority (low/medium/high): 1
+Deadline (yyyy-MM-dd, empty for none): 2027-03-10
+Task added with ID 3.
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 8
+List ID: 1
+ID    | Title                          | Priority | Deadline    | Status
+1     | Pay bills                      | High     | 2027-01-01  | Not done
+2     | Pay bills                      | Medium   | No deadline | Not done
+3     | Read book                      | Low      | 2027-03-10  | Not done
+
+[Logged in as ali]
+ 1. Register
+ 2. Login
+ 3. Logout
+ 4. Create list
+ 5. View lists
+ 6. Delete list
+ 7. Add task
+ 8. View tasks of a list
+ 9. Edit task
+10. Change task status
+11. Delete task
+12. View overdue tasks
+ 0. Exit
+Choose an option: 0
+Goodbye.
